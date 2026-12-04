@@ -38,6 +38,8 @@ func test_ai_vs_ai_soak() -> void:
 	var wins := {0: 0, 1: 0, 2: 0}
 	var total_actions := 0
 	for m in n:
+		if n > 200 and m % 100 == 0:
+			print("    soak progress %d/%d" % [m, n])
 		var cfg: GameConfig = GameConfig.from_dict(cfgs[m % cfgs.size()].to_dict())
 		cfg.seed_value = 1000 + m
 		cfg.items_level = m % 3

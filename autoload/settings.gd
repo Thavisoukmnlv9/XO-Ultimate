@@ -37,8 +37,9 @@ var confirm_destructive: bool:
 
 func _register_inputs() -> void:
 	_bind("pause", [_key(KEY_ESCAPE), _key(KEY_P), _joy(JOY_BUTTON_START)])
+	var pad_buttons := [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]
 	for i in 4:
-		_bind("item_%d" % (i + 1), [_key(KEY_1 + i), _key(KEY_KP_1 + i)])
+		_bind("item_%d" % (i + 1), [_key(KEY_1 + i), _key(KEY_KP_1 + i), _joy(pad_buttons[i])])
 	# WASD works alongside the arrow keys for moving the board cursor
 	var pairs := {"ui_left": KEY_A, "ui_right": KEY_D, "ui_up": KEY_W, "ui_down": KEY_S}
 	for action in pairs:

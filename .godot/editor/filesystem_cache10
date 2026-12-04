@@ -1,5 +1,8 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796372153
+::res://::1796374799
+export_presets.cfg::TextFile::-1::1796374750::0::1::::<><><>0<>0<><>::
+KNOWN_ISSUES.md::TextFile::-1::1796374799::0::1::::<><><>0<>0<><>::
+README.md::TextFile::-1::1796374799::0::1::::<><><>0<>0<><>::
 ::res://assets/::1796371428
 meta.json::JSON::-1::1796371644::0::1::::<><><>0<>0<><>::
 ::res://assets/audio/::1796371645
@@ -150,7 +153,7 @@ stamp.png::CompressedTexture2D::8459401988689137697::1796371644::1796371652::1::
 audio_manager.gd::GDScript::250617681137824212::1796371584::0::1::::<>Node<><>0<>0<><>::
 router.gd::GDScript::7140733927993115047::1796372703::0::1::::<>Node<><>0<>0<><>::
 save_manager.gd::GDScript::1648560680571861717::1796371584::0::1::::<>Node<><>0<>0<><>::
-settings.gd::GDScript::8812709368550015586::1796371584::0::1::::<>Node<><>0<>0<><>::
+settings.gd::GDScript::8812709368550015586::1796374750::0::1::::<>Node<><>0<>0<><>::
 ::res://core/::1796370280
 board.gd::GDScript::6498556521642505064::1796369934::0::1::::Board<>RefCounted<><>0<>0<><>::
 combat.gd::GDScript::3977126365747492056::1796369975::0::1::::Combat<>RefCounted<><>0<>0<><>::
@@ -165,6 +168,9 @@ turn_manager.gd::GDScript::4379143239143903416::1796369935::0::1::::TurnManager<
 win_detector.gd::GDScript::8567182413938428585::1796369934::0::1::::WinDetector<>RefCounted<><>0<>0<><>::
 ::res://core/ai/::1796370051
 ai_player.gd::GDScript::5058288727391344839::1796370019::0::1::::AIPlayer<>RefCounted<><>0<>0<><>::
+::res://docs/::1796374799
+ARCHITECTURE.md::TextFile::-1::1796374799::0::1::::<><><>0<>0<><>::
+RULES.md::TextFile::-1::1796374799::0::1::::<><><>0<>0<><>::
 ::res://scenes/::1796372117
 advanced_settings.gd::GDScript::9128001617826596792::1796372703::0::1::::<>ScreenBase<><>0<>0<><>::
 boot.gd::GDScript::7405103665827857379::1796374092::0::1::::<>Node<><>0<>0<><>::
@@ -187,9 +193,9 @@ test_board_win.gd::GDScript::5161785967934546914::1796370190::0::1::::<>RefCount
 test_case.gd::GDScript::3000163696498377135::1796370019::0::1::::<>RefCounted<><>0<>0<><>::
 test_flow.gd::GDScript::5670391159382894805::1796370278::0::1::::<>RefCounted<><>0<>0<><>::
 test_items.gd::GDScript::7981476362881821888::1796370947::0::1::::<>RefCounted<><>0<>0<><>::
-test_soak.gd::GDScript::1357587393404843374::1796370278::0::1::::<>RefCounted<><>0<>0<><>::
+test_soak.gd::GDScript::1357587393404843374::1796374863::0::1::::<>RefCounted<><>0<>0<><>::
 test_ui.gd::GDScript::5215137934350759177::1796372737::0::1::::<>RefCounted<><>0<>0<><>::
-::res://tools/::1796372069
+::res://tools/::1796374750
 ::res://tools/__pycache__/::1796371644
 ::res://ui/::1796372703
 anim_sprite.gd::GDScript::3277745512134407915::1796371584::0::1::::AnimSprite<>Sprite2D<><>0<>0<><>::
