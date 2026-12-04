@@ -94,14 +94,14 @@ func _build_landscape() -> void:
 
 
 func _build_portrait() -> void:
-	_pause_btn = PixelButton.new("", 28, 28, "light", "pause")
+	_pause_btn = PixelButton.new("", 44, 44, "light", "pause")
 	_pause_btn.allow_focus = false
 	_pause_btn.focus_mode = Control.FOCUS_NONE
-	_pause_btn.position = Vector2(6, 6)
+	_pause_btn.position = Vector2(4, 4)
 	_pause_btn.pressed.connect(func(): pause_pressed.emit())
 	add_child(_pause_btn)
-	var tw := vp.x - 42 - 6
-	var tp := _panel("wood", Vector2(40, 4), Vector2(tw, 44))
+	var tw := vp.x - 54 - 4
+	var tp := _panel("wood", Vector2(52, 4), Vector2(tw, 44))
 	_make_turn(tp, 6, 6, tw)
 	var chip := UIKit.label("%dX%d WIN %d" % [cfg.board_size, cfg.board_size, cfg.win_length], "light", HORIZONTAL_ALIGNMENT_RIGHT)
 	chip.size = Vector2(70, 10)
@@ -110,11 +110,12 @@ func _build_portrait() -> void:
 	var top := vp.y - LayoutCalc.BOTTOM_H
 	var cw := (vp.x - 18) / 2
 	for p in [1, 2]:
-		var card := _panel("paper", Vector2(6 + (p - 1) * (cw + 6), top + 2), Vector2(cw, 54))
+		var rows := (1 if cfg.hp_enabled else 0) + (1 if cfg.energy_enabled else 0)
+		var card := _panel("paper", Vector2(6 + (p - 1) * (cw + 6), top + 2), Vector2(cw, 30 + rows * 18 + 4 if rows > 0 else 42))
 		_make_card(card, p, cw, true)
 	var sx := (vp.x - (4 * 44 + 3 * 8)) / 2
 	var inv := UIKit.holder(Vector2(vp.x, 48))
-	inv.position = Vector2(0, top + 60)
+	inv.position = Vector2(0, top + LayoutCalc.BOTTOM_H - 52)
 	add_child(inv)
 	for k in 4:
 		_make_slot(inv, k, Vector2(sx + k * 52, 0))
@@ -152,7 +153,7 @@ func _make_card(card: Control, p: int, w: int, compact: bool) -> void:
 	nm.position = Vector2(38, 7)
 	card.add_child(nm)
 	d["name"] = nm
-	var role := UIKit.label("X - DARUMA" if p == 1 else "O - MOCHI", "dark")
+	var role := UIKit.label("DARUMA" if p == 1 else "MOCHI", "dark")
 	role.modulate = Color(1, 1, 1, 0.6)
 	role.position = Vector2(38, 18)
 	card.add_child(role)

@@ -201,8 +201,13 @@ func test_layout_fits_every_window_and_board_size() -> void:
 			check(L["scale"] >= 1, "integer scale >= 1 for %s" % str(w))
 			var vp: Vector2i = L["viewport"]
 			check(
-				vp.x * L["scale"] >= w.x and vp.y * L["scale"] >= w.y,
-				"viewport covers the window %s" % str(w),
+				vp.x * L["scale"] <= w.x and vp.y * L["scale"] <= w.y
+				and w.x - vp.x * L["scale"] < L["scale"] and w.y - vp.y * L["scale"] < L["scale"],
+				"viewport fills the window to within one scaled pixel %s" % str(w),
+			)
+			check(
+				maxi(1, int(floor(minf(float(w.x) / vp.x, float(w.y) / vp.y)))) == L["scale"],
+				"the engine would pick the same whole scale for %s" % str(w),
 			)
 			check(
 				L["fits"],
@@ -247,3 +252,30 @@ func test_layout_cells_grow_on_small_boards() -> void:
 	var small: int = LayoutCalc.compute(Vector2i(1280, 720), 3)["cell"]
 	var big: int = LayoutCalc.compute(Vector2i(1280, 720), 7)["cell"]
 	check(small > big, "3x3 uses larger cells than 7x7")
+
+
+func test_ai_decision_time_stays_responsive_on_big_boards() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var worst := 0
+	for size in [5, 7]:
+		var cfg := GameConfig.battle(size, 4)
+		cfg.seed_value = 31
+		var c := GameController.new(cfg)
+		for i in 18:
+			if c.state.is_over():
+				break
+			var legal := c.legal_cells()
+			c.place(legal[rng.randi_range(0, legal.size() - 1)])
+		c.state.inventories[c.state.turn.current] = [ItemTypes.Item.LASER, ItemTypes.Item.SWAP, ItemTypes.Item.FREEZE, ItemTypes.Item.SHIELD]
+		c.state.energy[c.state.turn.current] = 5
+		if c.state.is_over():
+			continue
+		for level in [AIPlayer.Level.NORMAL, AIPlayer.Level.HARD]:
+			var t0 := Time.get_ticks_msec()
+			var act := AIPlayer.new(level, 3).choose_action(c.public_view())
+			var ms := Time.get_ticks_msec() - t0
+			worst = maxi(worst, ms)
+			check(act["cell"] >= 0, "AI found a move on %dx%d" % [size, size])
+	check(worst < 1500, "the slowest AI decision took %d ms (limit 1500)" % worst)
+	print("    ai: slowest decision %d ms" % worst)

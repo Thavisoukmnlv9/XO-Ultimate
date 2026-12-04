@@ -18,7 +18,7 @@ func build_content(v: Vector2i) -> void:
 	add_back()
 	add_title("HOW TO PLAY", 8)
 	var pw := mini(440, v.x - 16)
-	var ph := v.y - 54 - 48
+	var ph := v.y - 52 - UIKit.th(24) - 22
 	var panel := UIKit.panel("paper", Vector2(pw, ph))
 	panel.position = UIKit.snap(Vector2(center_x(pw), 52))
 	content.add_child(panel)
@@ -30,15 +30,15 @@ func build_content(v: Vector2i) -> void:
 		2:
 			_page_controls(panel, pw, ph)
 	var bw := 60
-	var prev := add_button("PREV", Vector2(center_x(bw * 2 + 40) , v.y - 38), bw, func():
+	var prev := add_button("PREV", Vector2(center_x(bw * 2 + 40), v.y - UIKit.th(24) - 12), bw, func():
 		page = (page + 2) % 3
 		_relayout())
-	var nxt := add_button("NEXT", Vector2(center_x(bw * 2 + 40) + bw + 40, v.y - 38), bw, func():
+	var nxt := add_button("NEXT", Vector2(center_x(bw * 2 + 40) + bw + 40, v.y - UIKit.th(24) - 12), bw, func():
 		page = (page + 1) % 3
 		_relayout())
 	var pg := UIKit.label("%d/3" % (page + 1), "light", HORIZONTAL_ALIGNMENT_CENTER)
 	pg.size = Vector2(40, 12)
-	pg.position = Vector2(center_x(40), v.y - 32)
+	pg.position = Vector2(center_x(40), v.y - UIKit.th(24) / 2 - 18)
 	content.add_child(pg)
 	nxt.call_deferred("grab_focus")
 

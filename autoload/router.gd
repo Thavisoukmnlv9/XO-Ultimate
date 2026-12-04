@@ -29,6 +29,7 @@ func _on_window_resized() -> void:
 	if win.content_scale_size != v:
 		win.content_scale_size = v
 	vp = v
+	UIKit.touch = v.y > v.x
 	if current != null and current.has_method("_relayout"):
 		current.call_deferred("_relayout")
 

@@ -11,7 +11,7 @@ const MIN_LANDSCAPE := Vector2i(480, 300)
 const MIN_PORTRAIT := Vector2i(320, 520)
 const SIDE_W := 104            # landscape HUD column on each side of the board
 const TOP_H := 52              # portrait: turn bar
-const BOTTOM_H := 112          # portrait: player status + inventory
+const BOTTOM_H := 124          # portrait: player status + inventory
 const MARGIN := 8
 
 

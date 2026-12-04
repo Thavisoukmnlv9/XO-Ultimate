@@ -32,7 +32,8 @@ func build_content(v: Vector2i) -> void:
 	add_title("BATTLE SETTINGS" if mode == GameConfig.Mode.BATTLE else "GAME SETTINGS", 8)
 	var rows := 4 + (2 if mode == GameConfig.Mode.BATTLE else 0)
 	var pw := mini(420, v.x - 16)
-	var ph := 22 + rows * 28 + 22
+	var rh := UIKit.th(20) + 8
+	var ph := 22 + rows * rh + 22
 	var panel := UIKit.panel("paper", Vector2(pw, ph))
 	panel.position = UIKit.snap(Vector2(center_x(pw), 54))
 	content.add_child(panel)
@@ -43,28 +44,28 @@ func build_content(v: Vector2i) -> void:
 		cfg.win_length = mini(cfg.win_length, val)
 		_win_row.set_value(cfg.win_length)
 		_sync())
-	y += 28
+	y += rh
 	_win_row = _row(panel, y, "WIN LINE", ["3", "4", "5"], [3, 4, 5], cfg.win_length, 36)
 	_win_row.value_changed.connect(func(val):
 		cfg.win_length = val
 		_sync())
-	y += 28
+	y += rh
 	_row(panel, y, "ITEMS", ["FEW", "NORMAL", "LOTS"], [0, 1, 2], cfg.items_level, 52).value_changed.connect(
 		func(val): cfg.items_level = val)
-	y += 28
+	y += rh
 	_row(panel, y, "DEMON", ["MILD", "WICKED", "CHAOS"], [0, 1, 2], cfg.demon_level, 52).value_changed.connect(
 		func(val): cfg.demon_level = val)
-	y += 28
+	y += rh
 	if mode == GameConfig.Mode.BATTLE:
 		_row(panel, y, "HEALTH", ["OFF", "3", "5", "7"], [0, 3, 5, 7], cfg.max_hp if cfg.hp_enabled else 0, 36).value_changed.connect(
 			func(val):
 				cfg.hp_enabled = val > 0
 				if val > 0:
 					cfg.max_hp = val)
-		y += 28
+		y += rh
 		_row(panel, y, "ENERGY", ["OFF", "ON"], [0, 1], 1 if cfg.energy_enabled else 0, 36).value_changed.connect(
 			func(val): cfg.energy_enabled = (val == 1))
-		y += 28
+		y += rh
 	_note = UIKit.label("", "dark", HORIZONTAL_ALIGNMENT_CENTER)
 	_note.size = Vector2(pw, 10)
 	_note.position = Vector2(0, ph - 18)
@@ -76,7 +77,7 @@ func build_content(v: Vector2i) -> void:
 
 func _row(panel: Control, y: int, label: String, labels: Array, values: Array, initial, btn_w: int) -> SegRow:
 	var l := UIKit.label(label, "dark")
-	l.position = Vector2(12, y + 6)
+	l.position = Vector2(12, y + (UIKit.th(20) - 8) / 2)
 	panel.add_child(l)
 	var seg := SegRow.new(labels, values, initial, btn_w, 20, 4)
 	seg.position = Vector2(panel.size.x - seg.size.x - 12, y)

@@ -27,47 +27,51 @@ func on_back() -> void:
 func build_content(v: Vector2i) -> void:
 	add_back("mode_select")
 	add_title("WHO IS PLAYING?", 8)
+	var bh := UIKit.th(20)
 	var pw := mini(400, v.x - 16)
-	var ph := 150
+	var ph := 24 + (bh + 18) + (bh + 20) + (bh + 8) + 22
 	var panel := UIKit.panel("paper", Vector2(pw, ph))
 	panel.position = UIKit.snap(Vector2(center_x(pw), 54))
 	content.add_child(panel)
 
 	# player 1
+	var y := 8
 	var d := AnimSprite.new().play_sheet("res://assets/chars/daruma_idle.png", 4, 3.0, true, 0.0)
-	d.position = Vector2(10, 8)
+	d.position = Vector2(10, y)
 	panel.add_child(d)
-	var l1 := UIKit.label("PLAYER 1  -  X  -  MOVES FIRST", "dark")
-	l1.position = Vector2(48, 10)
+	var l1 := UIKit.label("PLAYER 1 - X - MOVES FIRST", "dark")
+	l1.position = Vector2(48, y + 2)
 	panel.add_child(l1)
 	var e1 := _name_edit(p1_name, pw - 60, func(t): p1_name = t)
-	e1.position = Vector2(48, 24)
+	e1.position = Vector2(48, y + 14)
 	panel.add_child(e1)
+	y += bh + 18
 
 	# opponent
 	var m := AnimSprite.new().play_sheet("res://assets/chars/mochi_idle.png", 4, 2.6, true, 0.3)
-	m.position = Vector2(10, 62)
+	m.position = Vector2(10, y + 6)
 	panel.add_child(m)
-	var l2 := UIKit.label("PLAYER 2  -  O", "dark")
-	l2.position = Vector2(48, 64)
+	var l2 := UIKit.label("PLAYER 2 - O", "dark")
+	l2.position = Vector2(48, y + (bh - 8) / 2 + 2)
 	panel.add_child(l2)
 	var who := SegRow.new(["HUMAN", "CPU"], [false, true], p2_cpu, 52, 20, 4)
-	who.position = Vector2(pw - who.size.x - 10, 60)
+	who.position = Vector2(pw - who.size.x - 10, y)
 	who.value_changed.connect(func(val):
 		p2_cpu = val
 		_relayout())
 	panel.add_child(who)
+	y += bh + 10
 	if p2_cpu:
 		var ll := UIKit.label("CPU LEVEL", "dark")
-		ll.position = Vector2(48, 98)
+		ll.position = Vector2(48, y + (bh - 8) / 2)
 		panel.add_child(ll)
 		var lv := SegRow.new(["EASY", "NORMAL", "HARD"], [0, 1, 2], cpu_level, 52, 20, 4)
-		lv.position = Vector2(pw - lv.size.x - 10, 94)
+		lv.position = Vector2(pw - lv.size.x - 10, y)
 		lv.value_changed.connect(func(val): cpu_level = val)
 		panel.add_child(lv)
 	else:
 		var e2 := _name_edit(p2_name, pw - 60, func(t): p2_name = t)
-		e2.position = Vector2(48, 78)
+		e2.position = Vector2(48, y)
 		panel.add_child(e2)
 	var hint := UIKit.label("HOT-SEAT: PASS THE DEVICE BETWEEN TURNS." if not p2_cpu else "THE CPU ONLY SEES WHAT YOU SEE.", "dark",
 			HORIZONTAL_ALIGNMENT_CENTER)
@@ -82,8 +86,9 @@ func _name_edit(initial: String, w: int, cb: Callable) -> LineEdit:
 	var e := LineEdit.new()
 	e.text = initial
 	e.max_length = 10
-	e.custom_minimum_size = Vector2(w, 20)
-	e.size = Vector2(w, 20)
+	var eh := UIKit.th(20)
+	e.custom_minimum_size = Vector2(w, eh)
+	e.size = Vector2(w, eh)
 	e.add_theme_font_override("font", UIKit.font("dark"))
 	e.add_theme_font_size_override("font_size", UIKit.FONT_SIZES["dark"])
 	e.add_theme_color_override("font_color", Color.WHITE)

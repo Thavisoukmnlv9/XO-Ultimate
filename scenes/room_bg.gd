@@ -46,8 +46,9 @@ func build(v: Vector2i) -> void:
 	if not narrow:
 		_ghost(Vector2(door_x + door_t.get_width() + 42, 50))
 	# table dressing: tea set bottom-left, sake bottom-right
-	_add(A + "tea_set.png", Vector2(10, vp.y - 54))
-	_add(A + "sake_set.png", Vector2(vp.x - 70, vp.y - 60))
+	if not narrow:
+		_add(A + "tea_set.png", Vector2(10, vp.y - 54))
+		_add(A + "sake_set.png", Vector2(vp.x - 70, vp.y - 60))
 	for i in 7:
 		_petal(i)
 	set_process(not Settings.reduced_motion)

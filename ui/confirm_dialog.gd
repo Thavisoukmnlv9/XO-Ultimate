@@ -21,7 +21,8 @@ func _init(v: Vector2i, text: String) -> void:
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 	var w := mini(260, v.x - 20)
-	var h := 96
+	var bh := UIKit.th(22)
+	var h := 74 + bh
 	var p := UIKit.panel("paper", Vector2(w, h))
 	p.position = UIKit.snap(Vector2((v.x - w) / 2.0, (v.y - h) / 2.0))
 	add_child(p)
@@ -30,12 +31,12 @@ func _init(v: Vector2i, text: String) -> void:
 	var l := UIKit.label(text, "dark", HORIZONTAL_ALIGNMENT_LEFT, w - 48)
 	l.position = Vector2(38, 10)
 	p.add_child(l)
-	var yes := PixelButton.new("YES", 80, 22)
-	yes.position = Vector2(w / 2 - 88, h - 30)
+	var yes := PixelButton.new("YES", 80, bh)
+	yes.position = Vector2(w / 2 - 88, h - bh - 8)
 	yes.pressed.connect(_answer.bind(true))
 	p.add_child(yes)
-	var no := PixelButton.new("NO", 80, 22)
-	no.position = Vector2(w / 2 + 8, h - 30)
+	var no := PixelButton.new("NO", 80, bh)
+	no.position = Vector2(w / 2 + 8, h - bh - 8)
 	no.pressed.connect(_answer.bind(false))
 	p.add_child(no)
 	yes.call_deferred("grab_focus")

@@ -11,6 +11,7 @@ var _values: Array = []
 
 func _init(labels: Array, values: Array, initial, btn_w: int = 40, btn_h: int = 20, gap: int = 4) -> void:
 	_values = values
+	btn_h = UIKit.th(btn_h)
 	var x := 0
 	for i in labels.size():
 		var b := PixelButton.new(str(labels[i]), btn_w, btn_h)

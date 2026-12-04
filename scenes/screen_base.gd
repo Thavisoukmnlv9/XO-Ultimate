@@ -57,7 +57,7 @@ func add_title(text: String, y: int = 10) -> Label:
 
 
 func add_button(text: String, pos: Vector2, w: int, cb: Callable, h: int = 24) -> PixelButton:
-	var b := PixelButton.new(text, w, h)
+	var b := PixelButton.new(text, w, UIKit.th(h))
 	b.position = UIKit.snap(pos)
 	b.pressed.connect(cb)
 	content.add_child(b)
@@ -65,7 +65,7 @@ func add_button(text: String, pos: Vector2, w: int, cb: Callable, h: int = 24) -
 
 
 func add_back(target: String = "main_menu", args: Dictionary = {}) -> PixelButton:
-	var b := PixelButton.new("", 28, 24, "light", "back")
+	var b := PixelButton.new("", maxi(28, UIKit.th(24)), UIKit.th(24), "light", "back")
 	b.position = Vector2(6, 6)
 	b.click_sound = "back"
 	b.pressed.connect(func(): Router.go(target, args))

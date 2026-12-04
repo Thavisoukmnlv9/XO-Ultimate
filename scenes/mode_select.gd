@@ -18,10 +18,10 @@ func on_back() -> void:
 func build_content(v: Vector2i) -> void:
 	add_back()
 	add_title("CHOOSE YOUR GAME", 8)
-	var wide := v.x >= 520
+	var wide := v.x > v.y
 	var gap := 10
 	var cw := mini(176, (v.x - 24 - 2 * gap) / 3) if wide else mini(300, v.x - 24)
-	var ch := 196 if wide else 112
+	var ch := 196 if wide else 90 + UIKit.th(24)
 	var total_w := 3 * cw + 2 * gap if wide else cw
 	var x0 := center_x(total_w)
 	var y0 := 56
@@ -50,8 +50,9 @@ func _card(m: Dictionary, pos: Vector2, w: int, h: int, wide: bool) -> void:
 			var a := AnimSprite.new().play_sheet("res://assets/%s.png" % icons[k], 4, 3.0, true, randf())
 			a.position = UIKit.snap(Vector2(ix + k * 34, iy))
 			p.add_child(a)
-	var btn := PixelButton.new("PLAY", w - 24, 24)
-	btn.position = Vector2(12, h - 34)
+	var bh := UIKit.th(24)
+	var btn := PixelButton.new("PLAY", w - 24, bh)
+	btn.position = Vector2(12, h - bh - 10)
 	btn.pressed.connect(_choose.bind(int(m["mode"])))
 	p.add_child(btn)
 	if int(m["mode"]) == GameConfig.Mode.ADVANCED:

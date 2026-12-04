@@ -23,7 +23,9 @@ func _init(v: Vector2i, kind: String, winner: int, headline: String, sub: String
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 	var w := mini(320, v.x - 16)
-	var h := 188
+	var bh := UIKit.th(22)
+	var vh := UIKit.th(18)
+	var h := 150 + bh + vh + 12
 	var p := UIKit.panel("wood", Vector2(w, h))
 	p.position = UIKit.snap(Vector2((v.x - w) / 2.0, maxf(4.0, (v.y - h) / 2.0)))
 	add_child(p)
@@ -54,16 +56,16 @@ func _init(v: Vector2i, kind: String, winner: int, headline: String, sub: String
 	st.position = Vector2(0, 124)
 	p.add_child(st)
 	var bw := (w - 36) / 2
-	var re := PixelButton.new("REMATCH", bw, 22)
-	re.position = Vector2(12, h - 52)
+	var re := PixelButton.new("REMATCH", bw, bh)
+	re.position = Vector2(12, h - bh - vh - 14)
 	re.pressed.connect(func(): rematch.emit())
 	p.add_child(re)
-	var mn := PixelButton.new("MENU", bw, 22)
-	mn.position = Vector2(12 + bw + 12, h - 52)
+	var mn := PixelButton.new("MENU", bw, bh)
+	mn.position = Vector2(12 + bw + 12, h - bh - vh - 14)
 	mn.pressed.connect(func(): menu.emit())
 	p.add_child(mn)
-	var vb := PixelButton.new("LOOK AT THE BOARD", w - 24, 18)
-	vb.position = Vector2(12, h - 26)
+	var vb := PixelButton.new("LOOK AT THE BOARD", w - 24, vh)
+	vb.position = Vector2(12, h - vh - 8)
 	vb.pressed.connect(func(): view_board.emit())
 	p.add_child(vb)
 	re.call_deferred("grab_focus")

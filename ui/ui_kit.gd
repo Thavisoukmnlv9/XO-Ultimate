@@ -12,6 +12,8 @@ const GOLD := Color(1.0, 0.9, 0.55)
 const DIM := Color(0.75, 0.7, 0.62)
 const BAD := Color(1.0, 0.55, 0.5)
 
+## True on tall (portrait / phone) layouts: controls grow to a 44-pixel touch target.
+static var touch: bool = false
 static var _tex_cache: Dictionary = {}
 static var _font_cache: Dictionary = {}
 
@@ -90,6 +92,10 @@ static func holder(size: Vector2) -> Control:
 	c.size = size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return c
+
+
+static func th(h: int) -> int:
+	return maxi(h, 44) if touch else h
 
 
 static func snap(v: Vector2) -> Vector2:
