@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://b3g8sc8563wev"
+path="res://.godot/imported/font_gold2.fnt-7aeec2995015e591e260fa622ff464c6.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/font_gold2.fnt"
+dest_files=["res://.godot/imported/font_gold2.fnt-7aeec2995015e591e260fa622ff464c6.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

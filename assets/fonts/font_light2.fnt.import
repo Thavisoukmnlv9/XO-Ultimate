@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://brk6aqx316xr3"
+path="res://.godot/imported/font_light2.fnt-edda9c028b408d83400e8f4e77b2ac54.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/font_light2.fnt"
+dest_files=["res://.godot/imported/font_light2.fnt-edda9c028b408d83400e8f4e77b2ac54.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

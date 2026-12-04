@@ -1,0 +1,373 @@
+{
+ "sheets": {
+  "board/tiles_32": {
+   "frames": 9,
+   "h": 32,
+   "w": 32
+  },
+  "board/tiles_36": {
+   "frames": 9,
+   "h": 36,
+   "w": 36
+  },
+  "board/tiles_40": {
+   "frames": 9,
+   "h": 40,
+   "w": 40
+  },
+  "board/tiles_44": {
+   "frames": 9,
+   "h": 44,
+   "w": 44
+  },
+  "board/tiles_48": {
+   "frames": 9,
+   "h": 48,
+   "w": 48
+  },
+  "board/tiles_52": {
+   "frames": 9,
+   "h": 52,
+   "w": 52
+  },
+  "chars/daruma_cheer": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "chars/daruma_hit": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "chars/daruma_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "chars/daruma_place": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "chars/daruma_sad": {
+   "frames": 1,
+   "h": 32,
+   "w": 32
+  },
+  "chars/mochi_cheer": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "chars/mochi_hit": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "chars/mochi_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "chars/mochi_place": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "chars/mochi_sad": {
+   "frames": 1,
+   "h": 32,
+   "w": 32
+  },
+  "fx/dust": {
+   "frames": 4,
+   "h": 12,
+   "w": 32
+  },
+  "fx/explosion": {
+   "frames": 8,
+   "h": 96,
+   "w": 96
+  },
+  "fx/frost_fx": {
+   "frames": 5,
+   "h": 48,
+   "w": 48
+  },
+  "fx/petals": {
+   "frames": 6,
+   "h": 8,
+   "w": 8
+  },
+  "fx/puff": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "fx/shield_fx": {
+   "frames": 4,
+   "h": 48,
+   "w": 48
+  },
+  "fx/sparkle": {
+   "frames": 4,
+   "h": 16,
+   "w": 16
+  },
+  "items/bomb_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/bomb_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "items/demon_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/demon_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "items/extra_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/extra_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "items/freeze_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/freeze_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "items/laser_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/laser_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "items/mystery_act": {
+   "frames": 8,
+   "h": 32,
+   "w": 32
+  },
+  "items/mystery_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "items/shield_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/shield_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "items/swap_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/swap_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  }
+ },
+ "single": {
+  "bg/doorway": {
+   "h": 110,
+   "w": 137
+  },
+  "bg/ghost": {
+   "h": 20,
+   "w": 16
+  },
+  "bg/glow_a": {
+   "h": 200,
+   "w": 200
+  },
+  "bg/glow_b": {
+   "h": 200,
+   "w": 200
+  },
+  "bg/lantern": {
+   "h": 60,
+   "w": 32
+  },
+  "bg/lip": {
+   "h": 20,
+   "w": 64
+  },
+  "bg/sake_set": {
+   "h": 37,
+   "w": 51
+  },
+  "bg/shelf": {
+   "h": 107,
+   "w": 184
+  },
+  "bg/sign": {
+   "h": 44,
+   "w": 40
+  },
+  "bg/table_tile": {
+   "h": 68,
+   "w": 136
+  },
+  "bg/tea_set": {
+   "h": 28,
+   "w": 57
+  },
+  "bg/wainscot": {
+   "h": 38,
+   "w": 160
+  },
+  "bg/wall_tile": {
+   "h": 96,
+   "w": 160
+  },
+  "bg/window": {
+   "h": 107,
+   "w": 191
+  },
+  "board/frame9": {
+   "h": 48,
+   "w": 48
+  },
+  "board/mat9": {
+   "h": 46,
+   "w": 46
+  },
+  "fx/card_back": {
+   "h": 64,
+   "w": 48
+  },
+  "fx/card_front": {
+   "h": 64,
+   "w": 48
+  },
+  "fx/shadow": {
+   "h": 8,
+   "w": 24
+  },
+  "ui/icon": {
+   "h": 32,
+   "w": 32
+  },
+  "ui/icon_back": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_bolt": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_check": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_close": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_heart": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_heart_empty": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_home": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_info": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_mute": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_pause": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_play": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_retry": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_snow": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_sound": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/logo": {
+   "h": 66,
+   "w": 236
+  },
+  "ui/panel_paper": {
+   "h": 48,
+   "w": 48
+  },
+  "ui/panel_wood": {
+   "h": 48,
+   "w": 48
+  },
+  "ui/plaque_disabled": {
+   "h": 24,
+   "w": 48
+  },
+  "ui/plaque_hover": {
+   "h": 24,
+   "w": 48
+  },
+  "ui/plaque_normal": {
+   "h": 24,
+   "w": 48
+  },
+  "ui/plaque_pressed": {
+   "h": 24,
+   "w": 48
+  },
+  "ui/sign": {
+   "h": 44,
+   "w": 72
+  },
+  "ui/stamp": {
+   "h": 24,
+   "w": 24
+  }
+ }
+}

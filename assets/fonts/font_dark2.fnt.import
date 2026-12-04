@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://pcl71g2oncww"
+path="res://.godot/imported/font_dark2.fnt-1d7cab592cf5bce7d259e229ec6ce492.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/font_dark2.fnt"
+dest_files=["res://.godot/imported/font_dark2.fnt-1d7cab592cf5bce7d259e229ec6ce492.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
