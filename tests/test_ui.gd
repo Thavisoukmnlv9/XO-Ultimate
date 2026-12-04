@@ -63,6 +63,11 @@ func _outside(vp: Vector2i, controls: Array) -> Array:
 func test_every_screen_builds_and_stays_on_screen() -> void:
 	for vp in VIEWPORTS:
 		for entry in _screens():
+			if entry[1].has("_champion"):
+				var t := Tournament.from_public(Net.session.bracket)
+				while not t.is_over():
+					t.report(1)
+				Net.session.bracket = t.to_public()
 			var s := _make(entry[0], entry[1], vp)
 			check(s.content != null and s.content.get_child_count() > 0, "%s builds at %s" % [entry[0], str(vp)])
 			var controls: Array = []
@@ -159,4 +164,97 @@ func test_layout_adapts_when_the_viewport_changes() -> void:
 	_collect(s.content, controls)
 	check(_outside(Vector2i(390, 844), controls).is_empty(), "everything fits after the switch")
 	_drop(s)
+	UIKit.touch = false
+
+
+# ------------------------------------------------------------------ LAN screens
+## Fake a full room on the app's session (no sockets) so the LAN screens have something to show.
+func _fake_room(host: bool, tournament: bool) -> void:
+	var ns: NetSession = Net.session
+	ns._shutdown()
+	ns.role = NetSession.Role.HOST if host else NetSession.Role.CLIENT
+	ns.slot = 0
+	ns.host_ip = "192.168.1.20"
+	ns.host_port = NetProtocol.GAME_PORTS[0]
+	var r := RoomSettings.new()
+	r.name = "SAKURA DOJO"
+	r.config = GameConfig.battle(7, 5)
+	r.capacity = 8
+	r.tournament = tournament
+	r.set_password("TEA")
+	ns.room = r
+	var names := ["AYA", "BO", "CYRUS", "DANIELA", "EMI", "FUMIKO", "GEN", "HARUTO"]
+	ns.members = []
+	for i in 8:
+		var seat: int = NetProtocol.SEAT_ENTRANT if tournament else ([1, 2][i] if i < 2 else 0)
+		ns.members.append({"mid": i + 1, "name": names[i], "avatar": i, "seat": seat, "ready": i % 2 == 1,
+			"host": i == 0, "online": i != 5, "ping": [0, 12, 95, 240, 30, -1, 60, 150][i]})
+	ns.my_mid = 1 if host else 2
+	var people: Array = []
+	for m in ns.members:
+		people.append({"mid": m["mid"], "name": m["name"], "avatar": m["avatar"]})
+	var t := Tournament.create(people, 4)
+	t.report(1)
+	t.report(2)
+	ns.bracket = t.to_public()
+	var mh := MatchHost.new(GameConfig.battle(7, 5))
+	ns.match_info = {"names": {1: "AYA", 2: "BO"}, "mids": {1: 1, 2: 2}, "avatars": {1: 0, 2: 1}, "label": "SEMI-FINAL",
+		"snapshot": mh.snapshot()}
+	ns.phase = NetSession.PHASE_LOBBY
+
+
+func _lan_screens() -> Array:
+	return [
+		["play_menu", {}, true, false], ["lan_menu", {}, true, false], ["lan_menu", {"message": "HOST LEFT - MATCH CANCELLED"}, true, false],
+		["lan_create", {}, true, false], ["lan_create", {"tab": 1}, true, false], ["lan_create", {"edit": true, "tab": 1}, true, false],
+		["lan_join", {}, true, false],
+		["lan_lobby", {}, true, false], ["lan_lobby", {}, false, false], ["lan_lobby", {}, true, true],
+		["lan_bracket", {}, true, true], ["lan_bracket", {}, false, true], ["lan_bracket", {"_champion": true}, true, true],
+		["net_game_screen", {}, true, false], ["net_game_screen", {}, false, false],
+	]
+
+
+func test_lan_screens_fit_every_viewport() -> void:
+	for vp in VIEWPORTS:
+		for entry in _lan_screens():
+			_fake_room(entry[2], entry[3])
+			if entry[0] == "lan_create" and not entry[1].has("edit"):
+				Net.session.role = NetSession.Role.NONE
+			var s := _make(entry[0], entry[1], vp)
+			var label := "%s %s host=%s" % [entry[0], str(entry[1]), str(entry[2])]
+			check(s.content != null and s.content.get_child_count() > 0, "%s builds at %s" % [label, str(vp)])
+			if s.has_method("_rebuild"):
+				s._rebuild()
+			var controls: Array = []
+			_collect(s.content, controls)
+			var bad := _outside(vp, controls)
+			check(bad.is_empty(), "%s at %s has controls off-screen: %s" % [label, str(vp), str(bad.slice(0, 3))])
+			if vp.y > vp.x:
+				for c in controls:
+					if c is PixelButton:
+						check(c.size.y >= 44.0, "%s button '%s' at %s is only %d tall" % [label, c.text, str(vp), c.size.y])
+			_drop(s)
+	Net.session._shutdown()
+	Net.browser.stop()
+	UIKit.touch = false
+
+
+func test_lan_overlays_fit() -> void:
+	for vp in VIEWPORTS:
+		UIKit.touch = vp.y > vp.x
+		var makers := {
+			"net_dialog": func(): return NetDialog.new(vp, "HARUTO LOST CONNECTION. WAITING FOR THEM TO COME BACK...", 60.0, ["LEAVE"]),
+			"online_pause": func(): return PauseMenu.new(vp, true),
+			"net_result_host": func(): return ResultPanel.new(vp, "victory", 1, "VICTORY!", "AYA WINS - THE OTHER PLAYER LEFT.", "TURNS 3", "PLAY AGAIN", "LOBBY"),
+			"net_result_client": func(): return ResultPanel.new(vp, "defeat", 1, "DEFEAT...", "AYA WINS", "WAITING FOR THE HOST...", "", "LEAVE ROOM"),
+		}
+		for name in makers:
+			var o: Control = makers[name].call()
+			Router.add_child(o)
+			var controls: Array = []
+			_collect(o, controls)
+			check(controls.size() > 0, "%s has controls" % name)
+			check(_outside(vp, controls).is_empty(), "%s fits at %s" % [name, str(vp)])
+			Router.remove_child(o)
+			o.free()
 	UIKit.touch = false

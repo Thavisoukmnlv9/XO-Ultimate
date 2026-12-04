@@ -84,7 +84,7 @@ func _page_items(panel: Control, pw: int, ph: int) -> void:
 		var l := UIKit.label(name_txt, "dark")
 		l.position = Vector2(x + 36, y + 2)
 		panel.add_child(l)
-		var dt := UIKit.label(ItemTypes.DESCRIPTIONS[item].to_upper(), "dark", HORIZONTAL_ALIGNMENT_LEFT, pw / cols - 52)
+		var dt := UIKit.label(ItemTypes.desc_of(item).to_upper(), "dark", HORIZONTAL_ALIGNMENT_LEFT, pw / cols - 52)
 		dt.position = Vector2(x + 36, y + 12)
 		panel.add_child(dt)
 

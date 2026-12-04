@@ -82,7 +82,7 @@ func run(item: int, subtitle: String = "", title: String = "YOU FOUND") -> void:
 	nm.size = Vector2(_vp.x, 20)
 	nm.position = Vector2(0, top + 136)
 	add_child(nm)
-	var desc_text := subtitle if subtitle != "" else str(ItemTypes.DESCRIPTIONS.get(item, "")).to_upper()
+	var desc_text := subtitle if subtitle != "" else ItemTypes.desc_of(item).to_upper()
 	var ds := UIKit.label(desc_text, "light", HORIZONTAL_ALIGNMENT_CENTER, mini(_vp.x - 24, 360))
 	ds.position = Vector2((_vp.x - ds.size.x) / 2.0, top + 160)
 	ds.size = Vector2(mini(_vp.x - 24, 360), 10)

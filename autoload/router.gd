@@ -13,6 +13,7 @@ var busy: bool = false
 
 var _wipe_layer: CanvasLayer
 var _cols: Array = []
+var _queued: Array = []
 
 
 func _ready() -> void:
@@ -61,6 +62,8 @@ func _wipe(cover: bool) -> void:
 
 func go(screen: String, args: Dictionary = {}, instant: bool = false) -> void:
 	if busy:
+		# LAN screens can be told to move on while a wipe is running: keep the latest request.
+		_queued = [screen, args]
 		return
 	busy = true
 	var quick := instant or Settings.reduced_motion
@@ -81,6 +84,10 @@ func go(screen: String, args: Dictionary = {}, instant: bool = false) -> void:
 	if not quick:
 		await _wipe(false)
 	busy = false
+	if not _queued.is_empty():
+		var q: Array = _queued
+		_queued = []
+		go(q[0], q[1])
 
 
 func quit_game() -> void:

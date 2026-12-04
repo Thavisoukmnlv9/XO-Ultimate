@@ -18,7 +18,7 @@ func build_content(v: Vector2i) -> void:
 	var items: Array = []
 	if SaveManager.has_resume():
 		items.append(["CONTINUE", func(): Router.go("game_screen", {"resume": true})])
-	items.append(["PLAY", func(): Router.go("mode_select")])
+	items.append(["PLAY", func(): Router.go("play_menu")])
 	items.append(["HOW TO PLAY", func(): Router.go("how_to_play")])
 	items.append(["MATCH HISTORY", func(): Router.go("match_history")])
 	items.append(["SETTINGS", func(): Router.go("settings_screen")])

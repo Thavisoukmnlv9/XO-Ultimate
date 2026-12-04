@@ -86,7 +86,7 @@ func build_content(v: Vector2i) -> void:
 		if b.owner[i] != 0:
 			board.put_piece(i, b.owner[i], false)
 			board.set_shield(i, b.shield[i] == 1)
-		board.set_frozen(i, b.frozen_for[i] != 0)
+		board.set_frozen(i, b.frozen_by[i] != 0)
 	board.cursor = b.count() / 2
 	hud = GameHud.new()
 	content.add_child(hud)
@@ -107,22 +107,28 @@ func build_content(v: Vector2i) -> void:
 func _refresh() -> void:
 	if hud == null:
 		return
-	var cur := ctrl.current_player()
-	var status := ""
-	if ended:
-		status = "GAME OVER"
-	elif is_cpu[cur]:
-		status = "THINKING..."
-	elif ctrl.state.turn.extra_moves > 0:
-		status = "EXTRA MOVES: %d" % ctrl.state.turn.extra_moves
-	else:
-		status = "YOUR TURN" if is_cpu[2] else "%s'S TURN" % UIKit.short_name(str(names[cur]).to_upper(), 6)
-	var human_turn: bool = not busy and not ended and not is_cpu[cur] and not paused
-	hud.refresh(ctrl.public_view(), status, human_turn)
+	var human_turn: bool = not busy and not ended and not paused and _is_local_turn()
+	hud.refresh(ctrl.public_view(), _status_text(), human_turn)
 	if human_turn and targeting.is_empty():
 		board.set_hoverable(ctrl.legal_cells())
 	elif not human_turn:
 		board.set_hoverable([])
+
+
+func _status_text() -> String:
+	var cur := ctrl.current_player()
+	if ended:
+		return "GAME OVER"
+	if is_cpu[cur]:
+		return "THINKING..."
+	if ctrl.state.turn.extra_moves > 0:
+		return "EXTRA MOVES: %d" % ctrl.state.turn.extra_moves
+	return "YOUR TURN" if is_cpu[2] else "%s'S TURN" % UIKit.short_name(str(names[cur]).to_upper(), 6)
+
+
+## True when the player whose turn it is sits at THIS device (hot-seat: any human).
+func _is_local_turn() -> bool:
+	return not is_cpu[ctrl.current_player()]
 
 
 # ------------------------------------------------------------------ flow
@@ -230,7 +236,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _human_turn() -> bool:
-	return not busy and not ended and not paused and not is_cpu[ctrl.current_player()]
+	return not busy and not ended and not paused and _is_local_turn()
 
 
 func _invalid(i: int, msg: String) -> void:
@@ -246,6 +252,11 @@ func _on_cell(i: int) -> void:
 	if not targeting.is_empty():
 		await _pick_target(i)
 		return
+	await _submit_place(i)
+
+
+## Local play: the controller decides immediately. (The LAN screen sends an intent to the host.)
+func _submit_place(i: int) -> void:
 	var r := ctrl.place(i)
 	if not r["ok"]:
 		_invalid(i, r["error"])
@@ -307,7 +318,7 @@ func _pick_target(i: int) -> void:
 	var item: int = targeting["item"]
 	var picked: Array = targeting["picked"]
 	if i not in ctrl.valid_targets(item, picked):
-		_invalid(i, ctrl._target_error(item))
+		_invalid(i, ctrl.target_error(item))
 		return
 	picked.append(i)
 	AudioManager.play("click")
@@ -329,6 +340,10 @@ func _use_item(slot: int, targets: Array) -> void:
 		if not yes:
 			_cancel_targeting()
 			return
+	await _submit_item(slot, targets)
+
+
+func _submit_item(slot: int, targets: Array) -> void:
 	var r := ctrl.use_item(slot, targets)
 	_cancel_targeting()
 	if not r["ok"]:
@@ -350,14 +365,21 @@ func _pause() -> void:
 
 
 func _open_pause() -> void:
-	_pause_menu = PauseMenu.new(vp)
+	_pause_menu = _make_pause_menu()
 	layer.add_child(_pause_menu)
 	_pause_menu.resume.connect(_resume)
 	_pause_menu.restart.connect(_rematch)
-	_pause_menu.quit_menu.connect(func():
-		_autosave()
-		Router.go("main_menu"))
+	_pause_menu.quit_menu.connect(_quit_from_pause)
 	AudioManager.play("click")
+
+
+func _make_pause_menu() -> PauseMenu:
+	return PauseMenu.new(vp)
+
+
+func _quit_from_pause() -> void:
+	_autosave()
+	Router.go("main_menu")
 
 
 func _resume() -> void:
@@ -506,7 +528,9 @@ func _finish_match() -> void:
 			"p1": names[1], "p2": names[2], "cpu": is_cpu[2], "level": cpu_level,
 		})
 	await _wait(0.5)
-	_show_result(true)
+	# (a resize during the wait rebuilds the screen, which already shows the panel)
+	if is_inside_tree() and (_result == null or not is_instance_valid(_result)):
+		_show_result(true)
 
 
 func _show_result(with_sound: bool) -> void:

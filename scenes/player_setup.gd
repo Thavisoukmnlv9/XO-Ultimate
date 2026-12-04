@@ -6,26 +6,32 @@ var p1_name: String = "PLAYER 1"
 var p2_name: String = "PLAYER 2"
 var p2_cpu: bool = true
 var cpu_level: int = 1
+var opponent: String = ""
 
 
 func setup(args: Dictionary) -> void:
 	cfg_dict = args.get("config", GameConfig.classic().to_dict())
+	opponent = str(args.get("opponent", ""))
 	p1_name = str(Settings.get_value("p1_name"))
 	p2_name = str(Settings.get_value("p2_name"))
 	p2_cpu = bool(Settings.get_value("p2_is_cpu"))
 	cpu_level = int(Settings.get_value("cpu_level"))
+	if opponent != "":
+		p2_cpu = opponent == "cpu"
 
 
 func on_back() -> void:
 	var mode := int(cfg_dict.get("mode", 0))
 	if mode == GameConfig.Mode.CLASSIC:
-		Router.go("mode_select")
+		Router.go("mode_select", {"opponent": opponent})
 	else:
-		Router.go("advanced_settings", {"mode": mode})
+		Router.go("advanced_settings", {"mode": mode, "opponent": opponent})
 
 
 func build_content(v: Vector2i) -> void:
-	add_back("mode_select")
+	var back := add_back()
+	back.pressed.disconnect(back.pressed.get_connections()[0]["callable"])
+	back.pressed.connect(on_back)
 	add_title("WHO IS PLAYING?", 8)
 	var bh := UIKit.th(20)
 	var pw := mini(400, v.x - 16)
@@ -83,34 +89,7 @@ func build_content(v: Vector2i) -> void:
 
 
 func _name_edit(initial: String, w: int, cb: Callable) -> LineEdit:
-	var e := LineEdit.new()
-	e.text = initial
-	e.max_length = 10
-	var eh := UIKit.th(20)
-	e.custom_minimum_size = Vector2(w, eh)
-	e.size = Vector2(w, eh)
-	e.add_theme_font_override("font", UIKit.font("dark"))
-	e.add_theme_font_size_override("font_size", UIKit.FONT_SIZES["dark"])
-	e.add_theme_color_override("font_color", Color.WHITE)
-	e.add_theme_color_override("caret_color", Color("93592f"))
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color("fff6e3")
-	sb.set_border_width_all(2)
-	sb.border_color = Color("93592f")
-	sb.content_margin_left = 6
-	sb.content_margin_top = 4
-	var sbf: StyleBoxFlat = sb.duplicate()
-	sbf.border_color = Color("e8b23f")
-	e.add_theme_stylebox_override("normal", sb)
-	e.add_theme_stylebox_override("focus", sbf)
-	e.text_changed.connect(func(t: String):
-		var up := t.to_upper()
-		if up != t:
-			var caret := e.caret_column
-			e.text = up
-			e.caret_column = caret
-		cb.call(up))
-	return e
+	return UIKit.line_edit(initial, w, 10, cb)
 
 
 func _start() -> void:

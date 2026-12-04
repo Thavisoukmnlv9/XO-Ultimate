@@ -4,6 +4,7 @@ extends Node
 const PATH := "user://pixel_xo_save.json"
 
 var data: SaveData = SaveData.new()
+var disabled: bool = false   # test bots run without touching the player's save file
 
 
 func _init() -> void:
@@ -11,7 +12,8 @@ func _init() -> void:
 
 
 func save() -> void:
-	data.write(PATH)
+	if not disabled:
+		data.write(PATH)
 
 
 func add_match(entry: Dictionary) -> void:

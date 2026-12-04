@@ -5,10 +5,12 @@ var mode: int = GameConfig.Mode.ADVANCED
 var cfg: GameConfig = GameConfig.advanced(5, 4)
 var _note: Label
 var _win_row: SegRow
+var opponent: String = ""
 
 
 func setup(args: Dictionary) -> void:
 	mode = int(args.get("mode", GameConfig.Mode.ADVANCED))
+	opponent = str(args.get("opponent", ""))
 	cfg = GameConfig.from_dict(Settings.get_value("last_config"))
 	if cfg.mode == GameConfig.Mode.CLASSIC:
 		cfg = GameConfig.advanced(5, 4)
@@ -24,11 +26,11 @@ func setup(args: Dictionary) -> void:
 
 
 func on_back() -> void:
-	Router.go("mode_select")
+	Router.go("mode_select", {"opponent": opponent})
 
 
 func build_content(v: Vector2i) -> void:
-	add_back("mode_select")
+	add_back("mode_select", {"opponent": opponent})
 	add_title("BATTLE SETTINGS" if mode == GameConfig.Mode.BATTLE else "GAME SETTINGS", 8)
 	var rows := 4 + (2 if mode == GameConfig.Mode.BATTLE else 0)
 	var pw := mini(420, v.x - 16)
@@ -99,4 +101,4 @@ func _next() -> void:
 		AudioManager.play("invalid")
 		return
 	Settings.set_value("last_config", cfg.to_dict())
-	Router.go("player_setup", {"config": cfg.to_dict()})
+	Router.go("player_setup", {"config": cfg.to_dict(), "opponent": opponent})

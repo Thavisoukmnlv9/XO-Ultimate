@@ -12,6 +12,10 @@ import sprites as sp
 import art_extra as ex
 import art_font
 import art_bg as bg
+import art_net as net
+import art_party as party
+import art_chars
+import art_font_thai
 import ui
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
@@ -47,12 +51,22 @@ for who, mod in (('daruma', 'd'), ('mochi', 'm')):
         sheet('chars', '%s_%s' % (who, a), frames)
         review.append(('%s %s' % (who, a), frames))
 
+# the party roster: one atlas per character (8 columns x 8 animation rows), see art_chars.py
+meta['chars'] = art_chars.atlas_meta()
+meta['chars']['roster'] = [k for k, _, _ in art_chars.ROSTER]
+for key, _, _ in art_chars.ROSTER:
+    put('chars', key, art_chars.atlas(key))
+    fr = art_chars.character_frames(key)
+    review.append(('%s idle/hop' % key, fr['idle'] + fr['hop']))
+    review.append(('%s emotes' % key, fr['emote']))
+
 # ---------------------------------------------------------------- items
 items = {
     'bomb': (sp.bomb_idle, sp.bomb_act), 'extra': (sp.flame_idle, sp.flame_act),
     'laser': (ex.laser_idle, ex.laser_act), 'demon': (sp.demon_idle, sp.demon_act),
     'shield': (ex.shield_idle, ex.shield_act), 'swap': (ex.swap_idle, ex.swap_act),
     'freeze': (ex.freeze_idle, ex.freeze_act), 'mystery': (sp.chest_idle, sp.chest_act),
+    'blackhole': (party.blackhole_idle, party.blackhole_act), 'trap': (party.trap_idle, party.trap_act),
 }
 for name, (idle, act) in items.items():
     fi, fa = idle(), act()
@@ -82,9 +96,16 @@ put('ui', 'stamp', ui.stamp())
 put('ui', 'sign', ui.sign())
 for k, im in ex.icons().items():
     put('ui', 'icon_' + k, im)
+for k, im in net.icons().items():
+    put('ui', 'icon_' + k, im)
+avs = net.avatars()
+put('ui', 'avatars', strip([im for _, im in avs]), frames=len(avs))
+review.append(('avatars', [im for _, im in avs]))
 put('ui', 'logo', art_font.logo())
 put('ui', 'icon', outline(sp.daruma_idle()[0] if False else sp.daruma('open')))
 art_font.build_all(os.path.join(ROOT, 'fonts'))
+thai_atlas, thai_meta = art_font_thai.build(os.path.join(ROOT, 'fonts'))
+meta['single']['fonts/thai'] = {'w': thai_atlas.w, 'h': thai_atlas.h}
 
 # ---------------------------------------------------------------- background + board
 put('bg', 'wall_tile', bg.wall_tile())
@@ -105,6 +126,17 @@ put('board', 'frame9', bg.board_frame9())
 put('board', 'mat9', bg.mat9())
 for s in bg.TILE_SIZES:
     put('board', 'tiles_%d' % s, bg.tile_sheet(s), frames=9)
+
+# ---------------------------------------------------------------- party: small tiles, seat tokens, obstacles
+for s in party.SMALL_TILES:
+    put('board', 'tiles_%d' % s, party.small_tile_sheet(s), frames=9)
+for s in party.ALL_TILES:
+    put('board', 'tokens_%d' % s, party.token_sheet(s), frames=8)
+    put('board', 'obstacles_%d' % s, party.obstacle_sheet(s), frames=len(party.OB_FRAMES))
+put('ui', 'symbols', strip([party.symbol_icon(k) for k in range(8)]), frames=8)
+review.append(('tokens 16', [party.token(k, 16) for k in range(8)]))
+review.append(('tokens 28', [party.token(k, 28) for k in range(8)]))
+review.append(('obstacles 28', [party.obstacle_sheet(28)] and [f for f in (party.ob_locked(28), party.ob_temp(28), party.ob_poison(28), party.ob_hole(28, 0), party.ob_hole(28, 1), party.ob_zone(28), party.ob_trap(28), party.ob_bubbles(28))]))
 
 with open(os.path.join(ROOT, 'meta.json'), 'w') as f:
     json.dump(meta, f, indent=1, sort_keys=True)

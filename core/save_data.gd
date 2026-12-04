@@ -14,10 +14,11 @@ var resume: Dictionary = {}   # {"state": MatchState dict, "p1": {...}, "p2": {.
 static func default_settings() -> Dictionary:
 	return {
 		"music_volume": 0.6, "sfx_volume": 0.8, "reduced_motion": false, "confirm_destructive": true,
-		"touch_hints": true,
+		"touch_hints": true, "meme_voice": true, "meme_sfx": true,
 		"last_config": GameConfig.classic().to_dict(),
 		"p1_name": "PLAYER 1", "p2_name": "PLAYER 2",
 		"p2_is_cpu": true, "cpu_level": 1, "first_run": true,
+		"net_name": "PLAYER", "net_avatar": 0, "net_last": {}, "net_room": {},
 	}
 
 

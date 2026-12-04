@@ -11,12 +11,19 @@ const MODES := [
 ]
 
 
+var opponent: String = ""   # "human" / "cpu" from the play menu ("" = ask on the players screen)
+
+
+func setup(args: Dictionary) -> void:
+	opponent = str(args.get("opponent", ""))
+
+
 func on_back() -> void:
-	Router.go("main_menu")
+	Router.go("play_menu")
 
 
 func build_content(v: Vector2i) -> void:
-	add_back()
+	add_back("play_menu")
 	add_title("CHOOSE YOUR GAME", 8)
 	var wide := v.x > v.y
 	var gap := 10
@@ -61,6 +68,6 @@ func _card(m: Dictionary, pos: Vector2, w: int, h: int, wide: bool) -> void:
 
 func _choose(mode: int) -> void:
 	if mode == GameConfig.Mode.CLASSIC:
-		Router.go("player_setup", {"config": GameConfig.classic().to_dict()})
+		Router.go("player_setup", {"config": GameConfig.classic().to_dict(), "opponent": opponent})
 	else:
-		Router.go("advanced_settings", {"mode": mode})
+		Router.go("advanced_settings", {"mode": mode, "opponent": opponent})

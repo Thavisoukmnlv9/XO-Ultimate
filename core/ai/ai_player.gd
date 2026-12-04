@@ -1,6 +1,7 @@
 class_name AIPlayer
 extends RefCounted
-## CPU opponent. It only ever sees a PublicView, so it cannot cheat by reading hidden items.
+## CPU opponent for the two-player modes. It only ever sees a PublicView, so it cannot cheat by
+## reading hidden items. (Party matches with more players or big boards use PartyAI.)
 ##   EASY   random, sometimes grabs a win or a block
 ##   NORMAL one-ply heuristic, uses items when they clearly help
 ##   HARD   perfect minimax on 3x3; two-ply alpha-beta on bigger boards; sharper item use
@@ -42,7 +43,7 @@ func choose_action(view: Dictionary) -> Dictionary:
 func _legal(board: Board, me: int) -> Array:
 	var out: Array = []
 	for i in board.count():
-		if board.owner[i] == 0 and board.frozen_for[i] != me:
+		if board.can_place(i, me):
 			out.append(i)
 	return out
 
@@ -60,7 +61,7 @@ func _choose_cell(board: Board, me: int, wl: int) -> int:
 				return c
 	if do_block:
 		for c in legal:
-			if board.frozen_for[c] != opp and WinDetector.wins_by_placing(board, c, opp, wl):
+			if board.can_place(c, opp) and WinDetector.wins_by_placing(board, c, opp, wl):
 				return c
 	if level == Level.EASY:
 		return legal[rng.randi_range(0, legal.size() - 1)]
@@ -214,7 +215,7 @@ func _simulate_item(board: Board, item: int, targets: Array, me: int) -> void:
 		ItemTypes.Item.SWAP:
 			board.swap(targets[0], targets[1])
 		ItemTypes.Item.FREEZE:
-			board.frozen_for[targets[0]] = 3 - me
+			board.frozen_by[targets[0]] = me
 
 
 func _choose_item(view: Dictionary, board: Board, me: int, wl: int) -> Dictionary:
@@ -260,7 +261,7 @@ func _choose_item(view: Dictionary, board: Board, me: int, wl: int) -> Dictionar
 						best = {"slot": slot, "item": item, "targets": [c]}
 			ItemTypes.Item.FREEZE:
 				for c in board.empty_cells():
-					if board.frozen_for[c] != 0:
+					if board.frozen_by[c] != 0 or not board.is_open(c):
 						continue
 					var gain := cell_value(board, c, opp, wl) * 0.7
 					if WinDetector.wins_by_placing(board, c, opp, wl):
