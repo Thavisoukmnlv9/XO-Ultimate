@@ -103,7 +103,7 @@ func _gui_input(event: InputEvent) -> void:
 		elif _state == "pressed":
 			_state = "hover" if Rect2(Vector2.ZERO, size).has_point(event.position) else "normal"
 			_restyle()
-			if Rect2(Vector2.ZERO, size).has_point(event.position):
+			if Rect2(Vector2.ZERO, size).has_point(event.position) and not UIKit.scroll_drag:
 				_fire()
 			accept_event()
 	elif event.is_action_pressed("ui_accept") and has_focus():

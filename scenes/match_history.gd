@@ -1,7 +1,7 @@
 extends ScreenBase
 ## The last 50 finished matches.
 
-const MODE_NAMES := ["CLASSIC", "ADVANCED", "BATTLE"]
+const MODE_NAMES := ["CLASSIC", "ADVANCED", "BATTLE", "PARTY"]
 
 
 func on_back() -> void:
@@ -45,17 +45,28 @@ func _row(e: Dictionary, w: int) -> Control:
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(bg)
 	var winner := int(e.get("winner", 0))
-	var sheet := "daruma_cheer" if winner == 1 else ("mochi_cheer" if winner == 2 else "daruma_sad")
-	var a := AnimSprite.new().play_sheet("res://assets/chars/%s.png" % sheet, 4 if winner > 0 else 1, 4.0)
-	a.position = Vector2(2, 1)
-	row.add_child(a)
-	var title := "DRAW" if winner == 0 else "%s WON" % str(e.get("p1" if winner == 1 else "p2", "?")).to_upper()
+	var players: Array = e.get("players", [])
+	var title := ""
+	if players.size() > 0:
+		# party: the winner's symbol and name
+		var sym := SeatStyle.symbol(maxi(1, winner), Vector2(12, 11))
+		sym.visible = winner > 0
+		row.add_child(sym)
+		title = "DRAW" if winner == 0 or winner > players.size() else "%s WON" % str(players[winner - 1]).to_upper()
+	else:
+		var sheet := "daruma_cheer" if winner == 1 else ("mochi_cheer" if winner == 2 else "daruma_sad")
+		var a := AnimSprite.new().play_sheet("res://assets/chars/%s.png" % sheet, 4 if winner > 0 else 1, 4.0)
+		a.position = Vector2(2, 1)
+		row.add_child(a)
+		title = "DRAW" if winner == 0 else "%s WON" % str(e.get("p1" if winner == 1 else "p2", "?")).to_upper()
 	row.add_child(_l(title, 38, 5))
 	var mode := int(e.get("mode", 0))
-	var detail := "%s %dX%d WIN %d - %d TURNS" % [MODE_NAMES[clampi(mode, 0, 2)], int(e.get("size", 3)), int(e.get("size", 3)),
-			int(e.get("win", 3)), int(e.get("turns", 0))]
+	var detail := "%s %dX%d WIN %d - %d TURNS" % [MODE_NAMES[clampi(mode, 0, MODE_NAMES.size() - 1)], int(e.get("size", 3)),
+			int(e.get("size", 3)), int(e.get("win", 3)), int(e.get("turns", 0))]
 	row.add_child(_l(detail, 38, 15))
-	var opp := "VS %s" % ("CPU" if bool(e.get("cpu", false)) else "FRIEND")
+	var opp := "LAN" if bool(e.get("lan", false)) else "VS %s" % ("CPU" if bool(e.get("cpu", false)) else "FRIEND")
+	if players.size() > 0:
+		opp = "%d PLAYERS" % players.size()
 	var when := Time.get_datetime_string_from_unix_time(int(e.get("time", 0))).replace("T", " ").substr(0, 16)
 	row.add_child(_l("%s - %s" % [opp, when], 38, 24, true))
 	return row

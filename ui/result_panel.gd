@@ -12,7 +12,9 @@ var _t: float = 0.0
 
 
 ## kind: "victory", "defeat" or "draw".  winner: 1, 2 or 0.
-func _init(v: Vector2i, kind: String, winner: int, headline: String, sub: String, stats: String) -> void:
+## primary / secondary: button captions (LAN uses PLAY AGAIN / LOBBY ...); primary "" = one wide button.
+func _init(v: Vector2i, kind: String, winner: int, headline: String, sub: String, stats: String,
+		primary: String = "REMATCH", secondary: String = "MENU") -> void:
 	_vp = v
 	size = Vector2(v)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -56,14 +58,18 @@ func _init(v: Vector2i, kind: String, winner: int, headline: String, sub: String
 	st.position = Vector2(0, 124)
 	p.add_child(st)
 	var bw := (w - 36) / 2
-	var re := PixelButton.new("REMATCH", bw, bh)
-	re.position = Vector2(12, h - bh - vh - 14)
-	re.pressed.connect(func(): rematch.emit())
-	p.add_child(re)
-	var mn := PixelButton.new("MENU", bw, bh)
-	mn.position = Vector2(12 + bw + 12, h - bh - vh - 14)
+	var re: PixelButton = null
+	if primary != "":
+		re = PixelButton.new(primary, bw, bh)
+		re.position = Vector2(12, h - bh - vh - 14)
+		re.pressed.connect(func(): rematch.emit())
+		p.add_child(re)
+	var mn := PixelButton.new(secondary, bw if primary != "" else w - 24, bh)
+	mn.position = Vector2(12 + bw + 12 if primary != "" else 12, h - bh - vh - 14)
 	mn.pressed.connect(func(): menu.emit())
 	p.add_child(mn)
+	if re == null:
+		re = mn
 	var vb := PixelButton.new("LOOK AT THE BOARD", w - 24, vh)
 	vb.position = Vector2(12, h - vh - 8)
 	vb.pressed.connect(func(): view_board.emit())

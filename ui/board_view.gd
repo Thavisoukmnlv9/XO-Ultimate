@@ -203,6 +203,19 @@ func put_piece(i: int, owner: int, animate: bool) -> void:
 		idle.call()
 
 
+## Snap the board to a public view without animation (LAN: after a batch, a rejoin or a resync).
+func sync_from(view: Dictionary) -> void:
+	for i in n * n:
+		var o := int(view["owner"][i])
+		if o == 0:
+			if _owner[i] != 0 or _pieces[i] != null:
+				clear_piece(i)
+		elif _owner[i] != o or _pieces[i] == null:
+			put_piece(i, o, false)
+		set_shield(i, o != 0 and int(view["shield"][i]) == 1)
+		set_frozen(i, int(view["frozen_by"][i]) != 0)
+
+
 func hit_piece(i: int) -> void:
 	var a: AnimSprite = _pieces[i]
 	if a == null:

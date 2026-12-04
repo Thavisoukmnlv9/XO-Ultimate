@@ -1,0 +1,536 @@
+{
+ "version": 1,
+ "note": "Original short exclamations. Voices are synthesised babble, no recordings. Add or change lines in user://memes.json (same shape) to override.",
+ "events": {
+  "collect_item": {
+   "priority": 2,
+   "chance": 0.55,
+   "cooldown": 5.0,
+   "lines": {
+    "th": [
+     {
+      "id": "collect_item_th_1",
+      "text": "ขอบคุณครับพรี่!",
+      "emote": "love",
+      "sfx": "reveal",
+      "contour": "rise"
+     },
+     {
+      "id": "collect_item_th_2",
+      "text": "ได้ของแล้ว!",
+      "emote": "laugh",
+      "sfx": "reveal",
+      "contour": "rise"
+     },
+     {
+      "id": "collect_item_th_3",
+      "text": "ว้าว เจอของดี!",
+      "emote": "love",
+      "sfx": "reveal",
+      "contour": "wave"
+     }
+    ],
+    "en": [
+     {
+      "id": "collect_item_en_1",
+      "text": "Ooh, shiny!",
+      "emote": "love",
+      "sfx": "reveal",
+      "contour": "rise"
+     },
+     {
+      "id": "collect_item_en_2",
+      "text": "Thank you, friend!",
+      "emote": "love",
+      "sfx": "reveal",
+      "contour": "wave"
+     },
+     {
+      "id": "collect_item_en_3",
+      "text": "Free loot!",
+      "emote": "laugh",
+      "sfx": "reveal",
+      "contour": "rise"
+     }
+    ]
+   }
+  },
+  "use_item": {
+   "priority": 3,
+   "chance": 0.55,
+   "cooldown": 5.0,
+   "lines": {
+    "th": [
+     {
+      "id": "use_item_th_1",
+      "text": "เอาไปกิน!",
+      "emote": "laugh",
+      "sfx": "extra",
+      "contour": "shout"
+     },
+     {
+      "id": "use_item_th_2",
+      "text": "ลองนี่ดู!",
+      "emote": "laugh",
+      "sfx": "extra",
+      "contour": "wave"
+     },
+     {
+      "id": "use_item_th_3",
+      "text": "ของดีมาแล้ว!",
+      "emote": "laugh",
+      "sfx": "extra",
+      "contour": "rise"
+     }
+    ],
+    "en": [
+     {
+      "id": "use_item_en_1",
+      "text": "Watch this!",
+      "emote": "laugh",
+      "sfx": "extra",
+      "contour": "shout"
+     },
+     {
+      "id": "use_item_en_2",
+      "text": "Surprise!",
+      "emote": "laugh",
+      "sfx": "extra",
+      "contour": "rise"
+     },
+     {
+      "id": "use_item_en_3",
+      "text": "Uno Reverse!",
+      "emote": "laugh",
+      "sfx": "extra",
+      "contour": "wave"
+     }
+    ]
+   }
+  },
+  "attack": {
+   "priority": 6,
+   "chance": 0.6,
+   "cooldown": 4.0,
+   "lines": {
+    "th": [
+     {
+      "id": "attack_th_1",
+      "text": "แกไม่รอดแน่!",
+      "emote": "angry",
+      "sfx": "hit",
+      "contour": "shout"
+     },
+     {
+      "id": "attack_th_2",
+      "text": "รับไปเลย!",
+      "emote": "angry",
+      "sfx": "hit",
+      "contour": "shout"
+     },
+     {
+      "id": "attack_th_3",
+      "text": "โดนนี่ซะ!",
+      "emote": "laugh",
+      "sfx": "hit",
+      "contour": "wave"
+     }
+    ],
+    "en": [
+     {
+      "id": "attack_en_1",
+      "text": "Say hello!",
+      "emote": "angry",
+      "sfx": "hit",
+      "contour": "shout"
+     },
+     {
+      "id": "attack_en_2",
+      "text": "Take that!",
+      "emote": "angry",
+      "sfx": "hit",
+      "contour": "shout"
+     },
+     {
+      "id": "attack_en_3",
+      "text": "Incoming!",
+      "emote": "laugh",
+      "sfx": "hit",
+      "contour": "rise"
+     }
+    ]
+   }
+  },
+  "attacked": {
+   "priority": 7,
+   "chance": 0.7,
+   "cooldown": 4.0,
+   "lines": {
+    "th": [
+     {
+      "id": "attacked_th_1",
+      "text": "ไม่จริงงง!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     },
+     {
+      "id": "attacked_th_2",
+      "text": "เจ็บนะเว้ย!",
+      "emote": "angry",
+      "sfx": "hit",
+      "contour": "shout"
+     },
+     {
+      "id": "attacked_th_3",
+      "text": "โอ๊ย!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     }
+    ],
+    "en": [
+     {
+      "id": "attacked_en_1",
+      "text": "Emotional Damage!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     },
+     {
+      "id": "attacked_en_2",
+      "text": "Ouch!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     },
+     {
+      "id": "attacked_en_3",
+      "text": "Hey, rude!",
+      "emote": "angry",
+      "sfx": "hit",
+      "contour": "shout"
+     }
+    ]
+   }
+  },
+  "lose_symbol": {
+   "priority": 4,
+   "chance": 0.4,
+   "cooldown": 6.0,
+   "lines": {
+    "th": [
+     {
+      "id": "lose_symbol_th_1",
+      "text": "สภาพพพ!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     },
+     {
+      "id": "lose_symbol_th_2",
+      "text": "หายหมดเลย!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     },
+     {
+      "id": "lose_symbol_th_3",
+      "text": "ของฉัน!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "rise"
+     }
+    ],
+    "en": [
+     {
+      "id": "lose_symbol_en_1",
+      "text": "My symbols!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     },
+     {
+      "id": "lose_symbol_en_2",
+      "text": "Noooo!",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     },
+     {
+      "id": "lose_symbol_en_3",
+      "text": "Gone... just gone.",
+      "emote": "cry",
+      "sfx": "hit",
+      "contour": "fall"
+     }
+    ]
+   }
+  },
+  "shield": {
+   "priority": 5,
+   "chance": 0.7,
+   "cooldown": 5.0,
+   "lines": {
+    "th": [
+     {
+      "id": "shield_th_1",
+      "text": "ไม่ได้แอ้มหรอกจ้า!",
+      "emote": "laugh",
+      "sfx": "shield",
+      "contour": "wave"
+     },
+     {
+      "id": "shield_th_2",
+      "text": "โล่มาแล้ว!",
+      "emote": "laugh",
+      "sfx": "shield",
+      "contour": "rise"
+     },
+     {
+      "id": "shield_th_3",
+      "text": "เข้ามาสิ!",
+      "emote": "angry",
+      "sfx": "shield",
+      "contour": "shout"
+     }
+    ],
+    "en": [
+     {
+      "id": "shield_en_1",
+      "text": "Can't touch me!",
+      "emote": "laugh",
+      "sfx": "shield",
+      "contour": "wave"
+     },
+     {
+      "id": "shield_en_2",
+      "text": "Not today!",
+      "emote": "laugh",
+      "sfx": "shield",
+      "contour": "rise"
+     },
+     {
+      "id": "shield_en_3",
+      "text": "Shields up!",
+      "emote": "angry",
+      "sfx": "shield",
+      "contour": "shout"
+     }
+    ]
+   }
+  },
+  "trap": {
+   "priority": 8,
+   "chance": 0.9,
+   "cooldown": 3.0,
+   "lines": {
+    "th": [
+     {
+      "id": "trap_th_1",
+      "text": "อิหยังวะเนี่ย!?",
+      "emote": "angry",
+      "sfx": "bomb",
+      "contour": "rise"
+     },
+     {
+      "id": "trap_th_2",
+      "text": "โดนกับดัก!",
+      "emote": "cry",
+      "sfx": "bomb",
+      "contour": "fall"
+     },
+     {
+      "id": "trap_th_3",
+      "text": "ตายแล้ว!",
+      "emote": "cry",
+      "sfx": "bomb",
+      "contour": "rise"
+     }
+    ],
+    "en": [
+     {
+      "id": "trap_en_1",
+      "text": "No way!",
+      "emote": "angry",
+      "sfx": "bomb",
+      "contour": "rise"
+     },
+     {
+      "id": "trap_en_2",
+      "text": "Who put that there?!",
+      "emote": "angry",
+      "sfx": "bomb",
+      "contour": "rise"
+     },
+     {
+      "id": "trap_en_3",
+      "text": "Well, that hurt.",
+      "emote": "cry",
+      "sfx": "bomb",
+      "contour": "fall"
+     }
+    ]
+   }
+  },
+  "invalid_move": {
+   "priority": 1,
+   "chance": 0.45,
+   "cooldown": 6.0,
+   "lines": {
+    "th": [
+     {
+      "id": "invalid_move_th_1",
+      "text": "ตรงนั้นไม่ได้!",
+      "emote": "angry",
+      "sfx": "invalid",
+      "contour": "flat"
+     },
+     {
+      "id": "invalid_move_th_2",
+      "text": "ผิดที่แล้วจ้า!",
+      "emote": "laugh",
+      "sfx": "invalid",
+      "contour": "wave"
+     },
+     {
+      "id": "invalid_move_th_3",
+      "text": "ไม่ได้นะ!",
+      "emote": "angry",
+      "sfx": "invalid",
+      "contour": "flat"
+     }
+    ],
+    "en": [
+     {
+      "id": "invalid_move_en_1",
+      "text": "Oops!",
+      "emote": "laugh",
+      "sfx": "invalid",
+      "contour": "wave"
+     },
+     {
+      "id": "invalid_move_en_2",
+      "text": "Not there!",
+      "emote": "angry",
+      "sfx": "invalid",
+      "contour": "flat"
+     },
+     {
+      "id": "invalid_move_en_3",
+      "text": "Nope, nope, nope.",
+      "emote": "angry",
+      "sfx": "invalid",
+      "contour": "flat"
+     }
+    ]
+   }
+  },
+  "win": {
+   "priority": 10,
+   "chance": 1.0,
+   "cooldown": 1.0,
+   "lines": {
+    "th": [
+     {
+      "id": "win_th_1",
+      "text": "ชนะแล้ว!",
+      "emote": "love",
+      "sfx": "win",
+      "contour": "shout"
+     },
+     {
+      "id": "win_th_2",
+      "text": "เก่งที่สุด!",
+      "emote": "love",
+      "sfx": "win",
+      "contour": "rise"
+     },
+     {
+      "id": "win_th_3",
+      "text": "ใครจะสู้ได้!",
+      "emote": "laugh",
+      "sfx": "win",
+      "contour": "shout"
+     }
+    ],
+    "en": [
+     {
+      "id": "win_en_1",
+      "text": "I'm the champion!",
+      "emote": "love",
+      "sfx": "win",
+      "contour": "shout"
+     },
+     {
+      "id": "win_en_2",
+      "text": "Easy win!",
+      "emote": "laugh",
+      "sfx": "win",
+      "contour": "shout"
+     },
+     {
+      "id": "win_en_3",
+      "text": "Victory!",
+      "emote": "love",
+      "sfx": "win",
+      "contour": "rise"
+     }
+    ]
+   }
+  },
+  "lose": {
+   "priority": 9,
+   "chance": 0.9,
+   "cooldown": 2.0,
+   "lines": {
+    "th": [
+     {
+      "id": "lose_th_1",
+      "text": "แพ้แล้ว...",
+      "emote": "cry",
+      "sfx": "lose",
+      "contour": "fall"
+     },
+     {
+      "id": "lose_th_2",
+      "text": "ไม่เอาแล้ว!",
+      "emote": "angry",
+      "sfx": "lose",
+      "contour": "fall"
+     },
+     {
+      "id": "lose_th_3",
+      "text": "เสียใจจัง...",
+      "emote": "cry",
+      "sfx": "lose",
+      "contour": "fall"
+     }
+    ],
+    "en": [
+     {
+      "id": "lose_en_1",
+      "text": "I'll be back!",
+      "emote": "angry",
+      "sfx": "lose",
+      "contour": "fall"
+     },
+     {
+      "id": "lose_en_2",
+      "text": "So close...",
+      "emote": "cry",
+      "sfx": "lose",
+      "contour": "fall"
+     },
+     {
+      "id": "lose_en_3",
+      "text": "Good game.",
+      "emote": "cry",
+      "sfx": "lose",
+      "contour": "fall"
+     }
+    ]
+   }
+  }
+ }
+}

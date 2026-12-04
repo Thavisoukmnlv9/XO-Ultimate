@@ -3,17 +3,14 @@ extends RefCounted
 ## Shared builders for pixel-perfect UI: cached textures, bitmap fonts, labels, 9-slice panels.
 
 const FONT_SIZES := {"light": 9, "dark": 7, "light2": 18, "dark2": 14, "gold2": 18}
-const ITEM_SHEETS := {
-	ItemTypes.Item.BOMB: "bomb", ItemTypes.Item.EXTRA1: "extra", ItemTypes.Item.EXTRA2: "extra",
-	ItemTypes.Item.LASER: "laser", ItemTypes.Item.DEMON: "demon", ItemTypes.Item.SHIELD: "shield",
-	ItemTypes.Item.SWAP: "swap", ItemTypes.Item.FREEZE: "freeze", ItemTypes.Item.MYSTERY: "mystery",
-}
 const GOLD := Color(1.0, 0.9, 0.55)
 const DIM := Color(0.75, 0.7, 0.62)
 const BAD := Color(1.0, 0.55, 0.5)
 
 ## True on tall (portrait / phone) layouts: controls grow to a 44-pixel touch target.
 static var touch: bool = false
+## True while a ScrollForm drag ends: the button under the finger must not fire on that release.
+static var scroll_drag: bool = false
 static var _tex_cache: Dictionary = {}
 static var _font_cache: Dictionary = {}
 
@@ -103,8 +100,55 @@ static func snap(v: Vector2) -> Vector2:
 
 
 static func item_idle_path(item: int) -> String:
-	return "res://assets/items/%s_idle.png" % ITEM_SHEETS.get(item, "bomb")
+	return "res://assets/items/%s_idle.png" % ItemTypes.art_of(item)
 
 
 static func short_name(text: String, n: int = 8) -> String:
 	return text.substr(0, n)
+
+
+## One of the roster portraits (32x32 frames in assets/ui/avatars.png).
+static func avatar(id: int, pos: Vector2 = Vector2.ZERO) -> Sprite2D:
+	var s := sprite("res://assets/ui/avatars.png", pos)
+	s.hframes = CharacterRegistry.COUNT
+	s.frame = clampi(id, 0, CharacterRegistry.COUNT - 1)
+	return s
+
+
+## Paper text field in the game's style. Text is forced to upper case (the bitmap font has no
+## lower case); `cb` receives every change.
+static func line_edit(initial: String, w: int, max_len: int, cb: Callable, h: int = 20) -> LineEdit:
+	var e := LineEdit.new()
+	e.text = initial
+	e.max_length = max_len
+	var eh := th(h)
+	e.custom_minimum_size = Vector2(w, eh)
+	e.size = Vector2(w, eh)
+	e.add_theme_font_override("font", font("dark"))
+	e.add_theme_font_size_override("font_size", FONT_SIZES["dark"])
+	e.add_theme_color_override("font_color", Color.WHITE)
+	e.add_theme_color_override("font_placeholder_color", Color(1, 1, 1, 0.45))
+	e.add_theme_color_override("caret_color", Color("93592f"))
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color("fff6e3")
+	sb.set_border_width_all(2)
+	sb.border_color = Color("93592f")
+	sb.content_margin_left = 6
+	sb.content_margin_right = 4
+	sb.content_margin_top = 2
+	sb.content_margin_bottom = 2
+	var sbf: StyleBoxFlat = sb.duplicate()
+	sbf.border_color = Color("e8b23f")
+	e.add_theme_stylebox_override("normal", sb)
+	e.add_theme_stylebox_override("focus", sbf)
+	e.add_theme_stylebox_override("read_only", sb)
+	# LineEdit grows to the default theme's height when it enters the tree; put it back.
+	e.ready.connect(func(): e.size = Vector2(w, eh))
+	e.text_changed.connect(func(t: String):
+		var up := t.to_upper()
+		if up != t:
+			var caret := e.caret_column
+			e.text = up
+			e.caret_column = caret
+		cb.call(up))
+	return e

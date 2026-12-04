@@ -11,6 +11,8 @@ func _init(width: int = 300, with_fullscreen: bool = true) -> void:
 	y = _volume_row(y, "SOUND", "sfx_volume", width)
 	y = _toggle_row(y, "REDUCED MOTION", "reduced_motion", width)
 	y = _toggle_row(y, "CONFIRM ATTACKS", "confirm_destructive", width)
+	y = _toggle_row(y, "MEME VOICES", "meme_voice", width)       # these two only mute memes for THIS player
+	y = _toggle_row(y, "MEME SOUNDS", "meme_sfx", width)
 	if with_fullscreen and not OS.has_feature("web") and not OS.has_feature("mobile"):
 		y = _fullscreen_row(y, width)
 	custom_minimum_size = Vector2(width, y)

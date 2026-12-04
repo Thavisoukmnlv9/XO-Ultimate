@@ -22,6 +22,7 @@ Settings="*res://autoload/settings.gd"
 SaveManager="*res://autoload/save_manager.gd"
 AudioManager="*res://autoload/audio_manager.gd"
 Router="*res://autoload/router.gd"
+Net="*res://autoload/net.gd"
 
 [display]
 

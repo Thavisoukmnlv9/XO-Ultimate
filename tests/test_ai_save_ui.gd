@@ -75,7 +75,7 @@ func test_ai_never_picks_a_frozen_or_occupied_cell() -> void:
 	var c := ctrl(GameConfig.classic())
 	for k in range(0, 8):
 		c.state.board.owner[k] = 1 if k % 2 == 0 else 2
-	c.state.board.frozen_for[8] = 1
+	c.state.board.frozen_by[8] = 2   # frozen against X
 	var ai := AIPlayer.new(AIPlayer.Level.HARD, 2)
 	eq(ai.choose_action(c.public_view())["cell"], -1, "only cell is frozen for the AI: no move")
 

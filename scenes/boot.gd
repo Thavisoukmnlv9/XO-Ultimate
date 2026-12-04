@@ -10,6 +10,16 @@ func _ready() -> void:
 	if shot != "":
 		_shot_mode(shot)
 		return
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--netbot="):
+			# Developer / test hook: a scripted LAN player (see tools/net_test.sh). Not in exports.
+			var scr = load("res://tests/net_bot.gd") if ResourceLoader.exists("res://tests/net_bot.gd") else null
+			if scr != null:
+				var bot = scr.new()
+				bot.name = "NetBot"
+				get_tree().root.call_deferred("add_child", bot)
+				bot.configure(a.substr(9))
+				return
 	Router.go("main_menu", {}, true)
 
 
@@ -41,6 +51,8 @@ func _shot_mode(spec: String) -> void:
 			"give":
 				screen.ctrl.state.inventories[int(step[1])].append(int(step[2]))
 				screen.call("_refresh")
+			"call":   # ["call", "method", arg, ...] on the current screen
+				screen.callv(str(step[1]), step.slice(2))
 			"wait":
 				await get_tree().create_timer(float(step[1])).timeout
 			"shot":

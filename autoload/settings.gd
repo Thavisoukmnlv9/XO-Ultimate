@@ -30,6 +30,15 @@ var reduced_motion: bool:
 	get: return bool(get_value("reduced_motion"))
 	set(v): set_value("reduced_motion", v)
 
+## This player's own switches for meme mode: they mute only here, whatever the room allows.
+var meme_voice: bool:
+	get: return bool(get_value("meme_voice"))
+	set(v): set_value("meme_voice", v)
+
+var meme_sfx: bool:
+	get: return bool(get_value("meme_sfx"))
+	set(v): set_value("meme_sfx", v)
+
 var confirm_destructive: bool:
 	get: return bool(get_value("confirm_destructive"))
 	set(v): set_value("confirm_destructive", v)

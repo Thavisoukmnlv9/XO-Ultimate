@@ -435,12 +435,12 @@ func test_freeze_blocks_the_opponent_for_one_full_turn() -> void:
 	var c := _adv()
 	c.state.inventories[1] = [I.FREEZE]
 	check(c.use_item(0, [12])["ok"], "freeze an empty cell")
-	check(c.state.board.frozen_for[12] == 2, "frozen against O")
+	check(c.state.board.frozen_by[12] == 1, "frozen by X (against O)")
 	c.place(0)                                  # X ends the move
 	var r := c.place(12)
 	check(not r["ok"], "O cannot use the frozen cell")
 	check(c.place(1)["ok"], "O plays elsewhere")
-	eq(c.state.board.frozen_for[12], 0, "freeze expired after O's turn")
+	eq(c.state.board.frozen_by[12], 0, "freeze expired after O's turn")
 	check(c.place(12)["ok"], "X may now play there")
 
 
@@ -454,7 +454,7 @@ func test_freeze_lasts_through_extra_moves() -> void:
 	check(not c.place(12)["ok"], "still frozen during O's bonus move")
 	check(c.place(1)["ok"], "bonus move elsewhere")
 	eq(c.state.turn.current, 1, "X's turn again")
-	eq(c.state.board.frozen_for[12], 0, "freeze gone")
+	eq(c.state.board.frozen_by[12], 0, "freeze gone")
 
 
 func test_freeze_target_validation() -> void:
@@ -462,7 +462,7 @@ func test_freeze_target_validation() -> void:
 	c.state.board.owner[0] = 2
 	c.state.inventories[1] = [I.FREEZE]
 	check(not c.use_item(0, [0])["ok"], "cannot freeze an occupied cell")
-	c.state.board.frozen_for[5] = 2
+	c.state.board.frozen_by[5] = 1   # frozen against O
 	check(not c.use_item(0, [5])["ok"], "cannot freeze twice")
 	check(c.use_item(0, [6])["ok"], "free empty cell")
 
@@ -479,7 +479,7 @@ func test_player_with_only_frozen_cells_passes() -> void:
 	check(r["ok"], "X takes 15")
 	check(has_event(r["events"], "pass"), "O has no legal cell and passes")
 	eq(c.state.turn.current, 1, "turn returns to X")
-	eq(c.state.board.frozen_for[14], 0, "freeze cleared by the pass")
+	eq(c.state.board.frozen_by[14], 0, "freeze cleared by the pass")
 
 
 # ------------------------------------------------------------------ mystery box

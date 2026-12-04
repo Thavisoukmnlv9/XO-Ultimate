@@ -96,11 +96,11 @@ func test_board_swap_moves_shields_with_symbols() -> void:
 func test_board_dict_round_trip() -> void:
 	var b := _b(4, [0, 5], [7])
 	b.shield[5] = 1
-	b.frozen_for[9] = 2
+	b.frozen_by[9] = 2
 	var b2 := Board.from_dict(b.to_dict())
 	eq(b2.owner, b.owner, "owner")
 	eq(b2.shield, b.shield, "shield")
-	eq(b2.frozen_for, b.frozen_for, "frozen")
+	eq(b2.frozen_by, b.frozen_by, "frozen")
 
 
 func test_config_validation() -> void:

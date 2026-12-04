@@ -1,5 +1,141 @@
 {
+ "chars": {
+  "anims": {
+   "attack": {
+    "frames": 5,
+    "row": 3
+   },
+   "damage": {
+    "frames": 4,
+    "row": 4
+   },
+   "defeat": {
+    "frames": 3,
+    "row": 6
+   },
+   "emote": {
+    "frames": 8,
+    "row": 7
+   },
+   "hop": {
+    "frames": 5,
+    "row": 1
+   },
+   "idle": {
+    "frames": 4,
+    "row": 0
+   },
+   "place": {
+    "frames": 6,
+    "row": 2
+   },
+   "victory": {
+    "frames": 4,
+    "row": 5
+   }
+  },
+  "cols": 8,
+  "emotes": [
+   "love",
+   "angry",
+   "laugh",
+   "cry"
+  ],
+  "h": 44,
+  "roster": [
+   "daruma",
+   "mochi",
+   "tanuki",
+   "kitsune",
+   "neko",
+   "kappa",
+   "oni",
+   "slime",
+   "ghost"
+  ],
+  "w": 40
+ },
  "sheets": {
+  "board/obstacles_12": {
+   "frames": 8,
+   "h": 12,
+   "w": 12
+  },
+  "board/obstacles_16": {
+   "frames": 8,
+   "h": 16,
+   "w": 16
+  },
+  "board/obstacles_20": {
+   "frames": 8,
+   "h": 20,
+   "w": 20
+  },
+  "board/obstacles_24": {
+   "frames": 8,
+   "h": 24,
+   "w": 24
+  },
+  "board/obstacles_28": {
+   "frames": 8,
+   "h": 28,
+   "w": 28
+  },
+  "board/obstacles_32": {
+   "frames": 8,
+   "h": 32,
+   "w": 32
+  },
+  "board/obstacles_36": {
+   "frames": 8,
+   "h": 36,
+   "w": 36
+  },
+  "board/obstacles_40": {
+   "frames": 8,
+   "h": 40,
+   "w": 40
+  },
+  "board/obstacles_44": {
+   "frames": 8,
+   "h": 44,
+   "w": 44
+  },
+  "board/obstacles_48": {
+   "frames": 8,
+   "h": 48,
+   "w": 48
+  },
+  "board/obstacles_52": {
+   "frames": 8,
+   "h": 52,
+   "w": 52
+  },
+  "board/tiles_12": {
+   "frames": 9,
+   "h": 12,
+   "w": 12
+  },
+  "board/tiles_16": {
+   "frames": 9,
+   "h": 16,
+   "w": 16
+  },
+  "board/tiles_20": {
+   "frames": 9,
+   "h": 20,
+   "w": 20
+  },
+  "board/tiles_24": {
+   "frames": 9,
+   "h": 24,
+   "w": 24
+  },
+  "board/tiles_28": {
+   "frames": 9,
+   "h": 28,
+   "w": 28
+  },
   "board/tiles_32": {
    "frames": 9,
    "h": 32,
@@ -27,6 +163,61 @@
   },
   "board/tiles_52": {
    "frames": 9,
+   "h": 52,
+   "w": 52
+  },
+  "board/tokens_12": {
+   "frames": 8,
+   "h": 12,
+   "w": 12
+  },
+  "board/tokens_16": {
+   "frames": 8,
+   "h": 16,
+   "w": 16
+  },
+  "board/tokens_20": {
+   "frames": 8,
+   "h": 20,
+   "w": 20
+  },
+  "board/tokens_24": {
+   "frames": 8,
+   "h": 24,
+   "w": 24
+  },
+  "board/tokens_28": {
+   "frames": 8,
+   "h": 28,
+   "w": 28
+  },
+  "board/tokens_32": {
+   "frames": 8,
+   "h": 32,
+   "w": 32
+  },
+  "board/tokens_36": {
+   "frames": 8,
+   "h": 36,
+   "w": 36
+  },
+  "board/tokens_40": {
+   "frames": 8,
+   "h": 40,
+   "w": 40
+  },
+  "board/tokens_44": {
+   "frames": 8,
+   "h": 44,
+   "w": 44
+  },
+  "board/tokens_48": {
+   "frames": 8,
+   "h": 48,
+   "w": 48
+  },
+  "board/tokens_52": {
+   "frames": 8,
    "h": 52,
    "w": 52
   },
@@ -115,6 +306,16 @@
    "h": 16,
    "w": 16
   },
+  "items/blackhole_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/blackhole_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
   "items/bomb_act": {
    "frames": 6,
    "h": 32,
@@ -194,6 +395,26 @@
    "frames": 4,
    "h": 32,
    "w": 32
+  },
+  "items/trap_act": {
+   "frames": 6,
+   "h": 32,
+   "w": 32
+  },
+  "items/trap_idle": {
+   "frames": 4,
+   "h": 32,
+   "w": 32
+  },
+  "ui/avatars": {
+   "frames": 9,
+   "h": 32,
+   "w": 32
+  },
+  "ui/symbols": {
+   "frames": 8,
+   "h": 12,
+   "w": 12
   }
  },
  "single": {
@@ -261,6 +482,46 @@
    "h": 46,
    "w": 46
   },
+  "chars/daruma": {
+   "h": 352,
+   "w": 320
+  },
+  "chars/ghost": {
+   "h": 352,
+   "w": 320
+  },
+  "chars/kappa": {
+   "h": 352,
+   "w": 320
+  },
+  "chars/kitsune": {
+   "h": 352,
+   "w": 320
+  },
+  "chars/mochi": {
+   "h": 352,
+   "w": 320
+  },
+  "chars/neko": {
+   "h": 352,
+   "w": 320
+  },
+  "chars/oni": {
+   "h": 352,
+   "w": 320
+  },
+  "chars/slime": {
+   "h": 352,
+   "w": 320
+  },
+  "chars/tanuki": {
+   "h": 352,
+   "w": 320
+  },
+  "fonts/thai": {
+   "h": 108,
+   "w": 144
+  },
   "fx/card_back": {
    "h": 64,
    "w": 48
@@ -281,6 +542,18 @@
    "h": 16,
    "w": 16
   },
+  "ui/icon_bars_1": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_bars_2": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_bars_3": {
+   "h": 16,
+   "w": 16
+  },
   "ui/icon_bolt": {
    "h": 16,
    "w": 16
@@ -290,6 +563,14 @@
    "w": 16
   },
   "ui/icon_close": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_crown": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_eye": {
    "h": 16,
    "w": 16
   },
@@ -309,11 +590,27 @@
    "h": 16,
    "w": 16
   },
+  "ui/icon_lan": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_lock": {
+   "h": 16,
+   "w": 16
+  },
   "ui/icon_mute": {
    "h": 16,
    "w": 16
   },
+  "ui/icon_offline": {
+   "h": 16,
+   "w": 16
+  },
   "ui/icon_pause": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_person": {
    "h": 16,
    "w": 16
   },
@@ -330,6 +627,10 @@
    "w": 16
   },
   "ui/icon_sound": {
+   "h": 16,
+   "w": 16
+  },
+  "ui/icon_trophy": {
    "h": 16,
    "w": 16
   },
