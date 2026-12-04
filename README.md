@@ -75,14 +75,14 @@ dark-chocolate outlines); sprites are 32x32 sheets, scaling is nearest-neighbour
 ## Building
 
 ```bash
-tools/export.sh web       # needs Godot's export templates: Editor > Manage Export Templates
+tools/export.sh web       # needs Godot's export templates (Editor > Manage Export Templates); output goes to build/
 tools/export.sh macos
 tools/export.sh windows
 tools/export.sh linux
 ```
 
 Presets live in `export_presets.cfg`. The web build must be served over HTTP (for example
-`python3 -m http.server -d build/web`). Android and iOS need their own SDK setup, see the Godot docs.
+`python3 -m http.server -d build/web`, then open http://localhost:8000). The macOS app is unsigned. Android and iOS need their own SDK setup, see the Godot docs.
 
 ## Known issues
 

@@ -4,9 +4,11 @@ Honest list of what is **not** verified or not done. Anything marked tested is c
 
 ## Not verified
 
-* **Exports.** `export_presets.cfg` and `tools/export.sh` exist for Web, macOS, Windows and Linux, but Godot's
-  export templates are not installed on the development machine, so **no export has been built or run**. The game
-  itself runs from the editor / `godot --path .` and was checked visually there.
+* **Exports.** Web, macOS, Windows and Linux builds export successfully with `tools/export.sh` (output in `build/`).
+  Only two were actually run: the **web build** was played in a browser (menus, starting a match, placing a symbol,
+  the CPU replying), and the **macOS app** launches and exits cleanly. The **Windows** and **Linux** builds were
+  exported but never run. The macOS app is **unsigned and not notarised**, so Gatekeeper will warn on other Macs
+  (right-click > Open).
 * **Real phones and tablets.** Portrait layout, 44 px touch targets and whole-number scaling are tested with
   simulated viewports (and screenshots in a desktop window), but not on an actual iOS or Android device. Android
   and iOS export are not configured.
