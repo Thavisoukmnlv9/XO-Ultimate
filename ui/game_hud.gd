@@ -243,7 +243,7 @@ func refresh(view: Dictionary, status: String, can_use_items: bool) -> void:
 			s["icon"].visible = true
 			s["icon"].play_sheet(UIKit.item_idle_path(item), 4, 3.0, true, randf() * 0.9)
 			var cost := ItemTypes.cost_of(item)
-			var affordable := (not view["energy_enabled"]) or energy >= cost
+			var affordable: bool = (not view["energy_enabled"]) or energy >= cost
 			s["cost"].text = ("EN%d" % cost) if view["energy_enabled"] else ""
 			UIKit.tint(s["cost"], UIKit.GOLD if affordable else UIKit.BAD)
 			b.disabled = not (can_use_items and not view["item_used"])

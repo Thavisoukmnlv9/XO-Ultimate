@@ -1,7 +1,8 @@
-extends SceneTree
+extends Node
 ## Headless test runner:
-##   godot --headless --path . --script res://tests/run_tests.gd
-## Optional: pass `-- soak` to include the long AI-vs-AI soak test.
+##   godot --headless --path . res://tests/runner.tscn
+## It runs as a scene (not --script) so the game's autoloads (Router, Settings, ...) exist.
+## Optional: pass `-- soak` for the long AI-vs-AI soak test.
 
 const SUITES := [
 	"res://tests/test_board_win.gd",
@@ -13,7 +14,7 @@ const SUITES := [
 ]
 
 
-func _init() -> void:
+func _ready() -> void:
 	var total_checks := 0
 	var failures: Array = []
 	var tests_run := 0
@@ -42,4 +43,4 @@ func _init() -> void:
 		print("FAIL ", f)
 	print("%d tests, %d checks, %d failures (%.1fs)" % [tests_run, total_checks, failures.size(),
 		(Time.get_ticks_msec() - t0) / 1000.0])
-	quit(1 if not failures.is_empty() else 0)
+	get_tree().quit(1 if not failures.is_empty() else 0)

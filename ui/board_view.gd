@@ -346,7 +346,7 @@ func _draw() -> void:
 	var s := 5
 	for corner in [Vector2(0, 0), Vector2(cell - s, 0), Vector2(0, cell - s), Vector2(cell - s, cell - s)]:
 		var p: Vector2 = o + corner
-		var left := corner.x == 0
-		var top := corner.y == 0
+		var left: bool = corner.x == 0
+		var top: bool = corner.y == 0
 		draw_rect(Rect2(p.x, p.y + (0 if top else s - 1), s, 1), c)
 		draw_rect(Rect2(p.x + (0 if left else s - 1), p.y, 1, s), c)

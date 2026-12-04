@@ -75,7 +75,7 @@ func on_back() -> void:
 
 # ------------------------------------------------------------------ layout
 func build_content(v: Vector2i) -> void:
-	layout = LayoutCalc.compute(get_window().size, cfg.board_size)
+	layout = LayoutCalc.compute_for_viewport(v, 1, cfg.board_size)
 	board = BoardView.new()
 	content.add_child(board)
 	board.build(cfg.board_size, layout["cell"])

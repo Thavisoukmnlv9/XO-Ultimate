@@ -35,9 +35,11 @@ static func board_px(n: int, cell: int) -> int:
 
 ## Everything the game screen needs for a window of `window` physical pixels and an n x n board.
 static func compute(window: Vector2i, n: int) -> Dictionary:
-	var portrait := is_portrait(window)
-	var scale := scale_for(window)
-	var vp := viewport_for(window)
+	return compute_for_viewport(viewport_for(window), scale_for(window), n)
+
+
+static func compute_for_viewport(vp: Vector2i, scale: int, n: int) -> Dictionary:
+	var portrait := vp.y > vp.x
 	var area: Rect2i
 	if portrait:
 		area = Rect2i(MARGIN, TOP_H + MARGIN, vp.x - 2 * MARGIN, vp.y - TOP_H - BOTTOM_H - 2 * MARGIN)
